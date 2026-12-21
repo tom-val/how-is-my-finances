@@ -455,5 +455,75 @@
     "leaveTitle": "Leave the family?",
     "leaveDescription": "You will no longer see each other's recurring expenses and savings. Your own data stays with you. To link again you will need a new code.",
     "leaveFailed": "Couldn't leave the family. Please try again."
+  },
+  "yearReview": {
+    "title": "Your {{year}}",
+    "cardDescription": "Your year in money, wrapped up",
+    "description": "The year's highlights, one card at a time, with commentary written by AI just for you.",
+    "create": "Wrap up my year",
+    "numbersOnly": "Just the numbers",
+    "open": "Open my wrap-up",
+    "rewrite": "Write a new one",
+    "writing": "Going through your year. This takes up to a minute…",
+    "failed": "The commentary could not be written. Try again, or look at just the numbers.",
+    "outdated": "Your expenses have changed since this was written.",
+    "noExpenses": "There are no expenses in {{year}}.",
+    "retry": "Try again",
+    "privacy": "To write it, we send OpenAI your year's totals, category names, your favourite shop, your three biggest unplanned purchases and a rough idea of whether any income was left (such as \"some\"). Not your name, your income or your other expenses.",
+    "numbersOnlyTitle": "Your year in numbers",
+    "throughDate": "Figures up to {{date}}",
+    "aiNote": "The comments and tips are written by AI and may miss the mark. The figures come from your own entries.",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "finish": "Done",
+    "finishHeading": "Ideas for {{year}}",
+    "total": {
+      "heading": "You spent",
+      "monthlyAverage": "Average per month",
+      "previousAverage": "Average per month in {{year}}",
+      "saved": "Income left over",
+      "overspent": "Spent beyond income"
+    },
+    "categories": {
+      "heading": "Where it went"
+    },
+    "months": {
+      "heading": "Your biggest month",
+      "highest": "Most: {{month}}",
+      "lowest": "Least: {{month}}"
+    },
+    "vendor": {
+      "heading": "Your favourite place",
+      "visits_one": "{{count}} visit",
+      "visits_other": "{{count}} visits",
+      "spentThere": "Spent there",
+      "busiestWeekday": "Biggest spending day",
+      "quietDays": "Days without unplanned spending"
+    },
+    "purchases": {
+      "heading": "Biggest unplanned purchases"
+    },
+    "planned": {
+      "heading": "Planned or spontaneous?",
+      "caption": "went on recurring payments",
+      "recurring": "Recurring",
+      "unplanned": "Everything else"
+    },
+    "changes": {
+      "heading": "What changed since {{year}}",
+      "increase": "Rose the most",
+      "decrease": "Fell the most",
+      "perMonth": "{{from}} → {{to}} per month"
+    },
+    "weekdays": {
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday",
+      "7": "Sunday"
+    }
   }
 }

@@ -46,6 +46,8 @@ function RootNavigator() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={!!user}>
           <Stack.Screen name="(app)" />
+          {/* Full screen, so outside the tabs. */}
+          <Stack.Screen name="year-review" />
         </Stack.Protected>
         <Stack.Protected guard={!user}>
           <Stack.Screen name="login" />

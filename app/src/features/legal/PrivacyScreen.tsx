@@ -61,6 +61,9 @@ const EN: LegalDoc = {
           p: "Finansai uses OpenAI's API to suggest a category and vendor for imported transactions and to read bank notifications (to work out the amount, merchant and date). For this we send OpenAI your category names and, per transaction, the counterparty name, a shortened payment description, the merchant category code and the amount; for notifications, their title, text and time. We never send account numbers, account names, your name, email or any user identifier.",
         },
         {
+          p: "If you ask for a year wrap-up, OpenAI also writes its comments and tips. For this we send the year's and each month's totals, the names and totals of your main categories, your most visited shop, the names, shops, amounts and months of your three biggest unplanned purchases, and a rough level of how much income was left over. We do not send your income, your name or your other expenses, and nothing is sent until you press the button.",
+        },
+        {
           p: "Suggestions are only proposals: nothing is added to your budget until you accept it, and you can change every field first. Your own choices are remembered and always take priority over the AI. OpenAI processes this data on our behalf and, under its API terms, does not use it to train its models; it may keep API inputs for up to 30 days for abuse monitoring.",
         },
       ],
@@ -193,6 +196,9 @@ const LT: LegalDoc = {
       blocks: [
         {
           p: "Finansai naudoja OpenAI API, kad pasiūlytų kategoriją ir pardavėją importuotoms operacijoms ir perskaitytų banko pranešimus (nustatytų sumą, pardavėją ir datą). Tam OpenAI siunčiame jūsų kategorijų pavadinimus ir kiekvienos operacijos kitos šalies pavadinimą, sutrumpintą mokėjimo paskirtį, prekybininko kategorijos kodą ir sumą; pranešimų atveju – jų pavadinimą, tekstą ir laiką. Niekada nesiunčiame sąskaitų numerių, sąskaitų pavadinimų, jūsų vardo, el. pašto ar jokio naudotojo identifikatoriaus.",
+        },
+        {
+          p: "Jei paprašote metų apibendrinimo, OpenAI taip pat parašo jo komentarus ir patarimus. Tam siunčiame metų ir kiekvieno mėnesio sumas, pagrindinių kategorijų pavadinimus ir sumas, dažniausiai lankytą parduotuvę, trijų didžiausių neplanuotų pirkinių pavadinimus, parduotuves, sumas ir mėnesius bei apytikslę žymą, kiek pajamų liko. Nesiunčiame jūsų pajamų sumos, vardo ir kitų išlaidų, ir niekas nesiunčiama, kol nepaspaudžiate mygtuko.",
         },
         {
           p: "Pasiūlymai yra tik pasiūlymai: niekas nepatenka į jūsų biudžetą, kol jo nepriimate, ir prieš tai galite pakeisti kiekvieną lauką. Jūsų pasirinkimai įsimenami ir visada turi pirmenybę prieš DI. OpenAI šiuos duomenis tvarko mūsų vardu ir pagal savo API sąlygas nenaudoja jų modeliams mokyti; API užklausas piktnaudžiavimo stebėsenai gali saugoti iki 30 dienų.",

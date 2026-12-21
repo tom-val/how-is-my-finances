@@ -7,6 +7,8 @@ import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { useMonths } from "@/features/months/hooks/useMonths";
 import { useProfile } from "@/features/settings/hooks/useProfile";
+import { YearReviewCard } from "@/features/yearReview/components/YearReviewCard";
+import { defaultReviewYear } from "@/features/yearReview/defaultYear";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useAnalytics } from "../hooks/useInsights";
 import { TimePeriodSelector, type PresetKey } from "../components/TimePeriodSelector";
@@ -172,6 +174,11 @@ export function InsightsScreen() {
       <Text role="heading" className="text-2xl font-bold">
         {t("insights.title")}
       </Text>
+
+      {months && months.length > 0 && (
+        // Someone who started this year has no last year to look back on.
+        <YearReviewCard year={Math.max(defaultReviewYear(), earliestYear)} />
+      )}
 
       <TimePeriodSelector
         startYear={startYear}

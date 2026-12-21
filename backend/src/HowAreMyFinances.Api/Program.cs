@@ -50,6 +50,7 @@ builder.Services.AddScoped<IRecurringExpenseRepository, RecurringExpenseReposito
 builder.Services.AddScoped<IFamilyRepository, FamilyRepository>();
 builder.Services.AddScoped<ISavingsRepository, SavingsRepository>();
 builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
+builder.Services.AddScoped<IYearReviewRepository, YearReviewRepository>();
 builder.Services.AddScoped<IVendorRepository, VendorRepository>();
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddHttpClient<IAuthAdminClient, SupabaseAuthAdminClient>((services, client) =>
@@ -158,6 +159,10 @@ app.MapPut("/v1/profile", ProfileFunctions.Update);
 // Analytics endpoints
 app.MapGet("/v1/analytics", AnalyticsFunctions.Get);
 app.MapGet("/v1/analytics/expenses", AnalyticsFunctions.GetExpenses);
+
+// Year review endpoints
+app.MapGet("/v1/year-review/{year:int}", YearReviewFunctions.Get);
+app.MapPost("/v1/year-review/{year:int}", YearReviewFunctions.Create);
 
 // Bank integration endpoints
 app.MapGet("/v1/bank/aspsps", BankFunctions.GetAspsps);

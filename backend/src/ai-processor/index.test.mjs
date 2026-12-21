@@ -5,12 +5,15 @@ import {
   CATEGORISE_MAX_ITEMS,
   buildCategorisePromptInput,
   buildNotificationPromptInput,
+  buildYearReviewPromptInput,
   counterpartyKey,
   extractJson,
   localDate,
   parseAssignments,
   parseNotificationResults,
   parseNpgsqlConnectionString,
+  parseYearReview,
+  quotesOnlyKnownNumbers,
   readCategoriseRequest,
   readNotificationRequest,
 } from "./index.mjs";
@@ -489,5 +492,83 @@ describe("parseNotificationResults", () => {
       notifications,
     );
     assert.equal(results[0].status, "not_transaction");
+  });
+});
+
+describe("year review", () => {
+  const facts = {
+    year: 2026,
+    currency: "EUR",
+    throughDate: "2026-12-21",
+    monthsCovered: 12,
+    totalSpent: 28231.28,
+    purchaseCount: 264,
+    monthlyAverage: 2352.61,
+    previousMonthlyAverage: 2200,
+    totalIncome: 31777,
+    savedPercent: 11.2,
+    recurringTotal: 12521.88,
+    unplannedTotal: 15709.4,
+    months: [{ month: 1, total: 2100.5 }],
+    highestMonth: 7,
+    lowestMonth: 2,
+    topCategories: [{ name: "Maistas", total: 5400, percent: 19.1 }],
+    biggestIncrease: { name: "Kelionės", monthlyAverage: 210, previousMonthlyAverage: 95 },
+    biggestDecrease: null,
+    favouriteVendor: { vendor: "Maxima", count: 87, total: 1890.2 },
+    biggestPurchases: [{ itemName: "Dviratis", vendor: null, amount: 749, month: 5 }],
+    busiestWeekday: 6,
+    quietDays: 143,
+  };
+
+  test("never sends the income to OpenAI", () => {
+    const sent = JSON.stringify(buildYearReviewPromptInput({ ...facts, somethingAddedLater: "secret" }));
+    assert.ok(!sent.includes("31777"));
+    // Total spent and the exact share left over would give the income away.
+    assert.ok(!sent.includes("11.2"));
+    assert.ok(!/totalIncome|secret/.test(sent));
+    assert.ok(sent.includes('"incomeLeftOver":"some"'));
+  });
+
+  test("accepts the figures however they are written or rounded", () => {
+    const known = [28231.28, 749, 11.2, 2026];
+    for (const text of ["28 231,28 €", "28,231.28", "apie 28 000 €", "28231", "749 EUR", "11 %", "11,2 %", "3 idėjos 2026 metams", "be skaičių"]) {
+      assert.ok(quotesOnlyKnownNumbers(text, known), text);
+    }
+  });
+
+  test("rejects figures that are not in the facts", () => {
+    const known = [28231.28, 749, 11.2, 2026];
+    for (const text of ["77 € per dieną", "31 777", "5 000 €", "13 kartų", "1.500 EUR"]) {
+      assert.ok(!quotesOnlyKnownNumbers(text, known), text);
+    }
+  });
+
+  test("drops only the texts with invented figures", () => {
+    const { narrative, dropped } = parseYearReview(
+      {
+        emoji: "🦊",
+        title: "Maximos ambasadorius",
+        intro: " 87 kartai  Maximoje. ",
+        total: "Tai 77 € per dieną!",
+        tips: ["Viena", 5, "Išleiskite 9999 € mažiau", "Dvi", "Trys", "Keturios"],
+        changes: null,
+      },
+      "lt",
+      facts,
+    );
+    assert.equal(dropped, 2);
+    assert.equal(narrative.language, "lt");
+    assert.equal(narrative.emoji, "🦊");
+    assert.equal(narrative.intro, "87 kartai Maximoje.");
+    assert.equal(narrative.total, null);
+    assert.equal(narrative.changes, null);
+    assert.deepEqual(narrative.tips, ["Viena", "Dvi", "Trys"]);
+  });
+
+  test("ignores an emoji that is really text and fails without a title", () => {
+    assert.equal(parseYearReview({ emoji: "fox", title: "T" }, "en", facts).narrative.emoji, null);
+    assert.throws(() => parseYearReview({ intro: "Hello" }, "en", facts), /title/);
+    assert.throws(() => parseYearReview(null, "en", facts), /title/);
   });
 });

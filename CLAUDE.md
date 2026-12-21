@@ -12,7 +12,7 @@ Personal finance tracking app. Monorepo with separate frontend, backend, infra, 
 - `supabase/migrations/` — PostgreSQL migrations (applied in order)
 - `database/migrations/` — Original migration files (reference copy)
 - `backend/src/authorizer/` — Node.js Lambda authorizer (JWT validation, ES256/jose)
-- `backend/src/ai-processor/` — Node.js Lambda (SQS) for AI jobs: categorise bank transactions, parse bank notifications (OpenAI `gpt-6-luna`)
+- `backend/src/ai-processor/` — Node.js Lambda (SQS) for AI jobs: categorise bank transactions, parse bank notifications, write the year wrap-up (OpenAI `gpt-6-luna`)
 - `app/modules/bank-notifications/` — local Expo module (Android `NotificationListenerService`) for the "Bank notifications" transaction source
 - `infra/modules/` — Terraform modules (api-gateway, lambda, lambda-authorizer, ai-processor, s3-frontend, cloudfront, supabase)
 - `infra/environments/dev/` — Dev environment Terraform composition
@@ -102,6 +102,7 @@ Progress tracker for feature development. Each phase has a detailed plan in `doc
 | 9 | [Receipt OCR](docs/phases/phase-8-receipt-ocr.md) | Not Started | Premium: scan receipts, auto-extract expenses |
 | 10 | [Bank Integration](docs/phases/phase-9-bank-integration.md) | In Progress | Enable Banking (PSD2) + Android notification source → reviewable suggestions inbox with AI categorisation |
 | 11 | [Family & Insights improvements](docs/phases/phase-11-family.md) | In Progress | Family overview of two linked partners (recurring expenses by priority, savings), all categories and exclude-recurring in Insights |
+| 12 | [Year wrap-up](docs/phases/phase-12-year-review.md) | In Progress | "Wrapped"-style story of the year on Insights: figures from the API, comments and tips by AI |
 
 ### What's Already Done
 - Infrastructure: Terraform (API Gateway, Lambda, S3, CloudFront, Supabase)

@@ -52,7 +52,7 @@ const EN: LegalDoc = {
       heading: "5. Suggestions are not advice",
       blocks: [
         {
-          p: "Categories, vendors, amounts and dates suggested by Finansai, including those produced by AI, are automated proposals and can be wrong. Nothing is recorded until you accept it, and you remain responsible for checking your figures. Finansai does not provide financial, investment, tax or legal advice.",
+          p: "Categories, vendors, amounts and dates suggested by Finansai, including those produced by AI, are automated proposals and can be wrong. Nothing is recorded until you accept it. The comments and tips in the year wrap-up are written by AI, are meant to entertain and can also be wrong. You remain responsible for checking your figures. Finansai does not provide financial, investment, tax or legal advice.",
         },
       ],
     },
@@ -141,7 +141,7 @@ const LT: LegalDoc = {
       heading: "5. Pasiūlymai nėra patarimai",
       blocks: [
         {
-          p: "Finansai siūlomos kategorijos, pardavėjai, sumos ir datos, įskaitant sugeneruotas DI, yra automatiniai pasiūlymai ir gali būti klaidingi. Niekas neužfiksuojama, kol nepriimate, o už savo skaičių patikrinimą atsakote jūs. Finansai neteikia finansinių, investavimo, mokesčių ar teisinių patarimų.",
+          p: "Finansai siūlomos kategorijos, pardavėjai, sumos ir datos, įskaitant sugeneruotas DI, yra automatiniai pasiūlymai ir gali būti klaidingi. Niekas neužfiksuojama, kol nepriimate. Metų apibendrinimo komentarus ir patarimus rašo DI, jie skirti pramogai ir taip pat gali būti klaidingi. Už savo skaičių patikrinimą atsakote jūs. Finansai neteikia finansinių, investavimo, mokesčių ar teisinių patarimų.",
         },
       ],
     },

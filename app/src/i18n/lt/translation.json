@@ -465,5 +465,77 @@
     "leaveTitle": "Atsieti paskyrą nuo šeimos?",
     "leaveDescription": "Nebematysite vienas kito pasikartojančių išlaidų ir santaupų. Jūsų pačių duomenys liks jums. Norint vėl susieti paskyras, reikės naujo kodo.",
     "leaveFailed": "Nepavyko atsieti paskyros. Bandykite dar kartą."
+  },
+  "yearReview": {
+    "title": "Jūsų {{year}}-ieji",
+    "cardDescription": "Metai pinigais: linksmai ir su skaičiais",
+    "description": "Svarbiausi metų momentai, kortelė po kortelės, su dirbtinio intelekto komentarais būtent jums.",
+    "create": "Apibendrinti mano metus",
+    "numbersOnly": "Tik skaičiai",
+    "open": "Atidaryti metų apibendrinimą",
+    "rewrite": "Parašyti iš naujo",
+    "writing": "Peržiūrime jūsų metus. Tai užtruks iki minutės…",
+    "failed": "Komentarų parašyti nepavyko. Bandykite dar kartą arba peržiūrėkite tik skaičius.",
+    "outdated": "Nuo tada, kai tai buvo parašyta, jūsų išlaidos pasikeitė.",
+    "noExpenses": "{{year}} m. išlaidų nėra.",
+    "retry": "Bandyti dar kartą",
+    "privacy": "Kad komentarai būtų parašyti, OpenAI siunčiame metų sumas, kategorijų pavadinimus, mėgstamiausią parduotuvę, tris didžiausius neplanuotus pirkinius ir apytikslę žymą, ar liko pajamų (pvz., „šiek tiek“). Nesiunčiame jūsų vardo, pajamų sumos ir kitų išlaidų.",
+    "numbersOnlyTitle": "Jūsų metai skaičiais",
+    "throughDate": "Duomenys iki {{date}}",
+    "aiNote": "Komentarus ir patarimus rašo dirbtinis intelektas, tad jie gali būti netikslūs. Skaičiai paimti iš jūsų įrašų.",
+    "close": "Uždaryti",
+    "previous": "Atgal",
+    "next": "Toliau",
+    "finish": "Baigti",
+    "finishHeading": "Idėjos {{year}}-iesiems",
+    "total": {
+      "heading": "Iš viso išleidote",
+      "monthlyAverage": "Vidutiniškai per mėnesį",
+      "previousAverage": "Vidutiniškai per mėnesį {{year}} m.",
+      "saved": "Liko pajamų",
+      "overspent": "Išleista daugiau nei gauta"
+    },
+    "categories": {
+      "heading": "Kur iškeliavo pinigai"
+    },
+    "months": {
+      "heading": "Brangiausias mėnuo",
+      "highest": "Daugiausia: {{month}}",
+      "lowest": "Mažiausia: {{month}}"
+    },
+    "vendor": {
+      "heading": "Mėgstamiausia vieta",
+      "visits_one": "{{count}} apsilankymas",
+      "visits_few": "{{count}} apsilankymai",
+      "visits_many": "{{count}} apsilankymo",
+      "visits_other": "{{count}} apsilankymų",
+      "spentThere": "Ten išleista",
+      "busiestWeekday": "Dosniausia savaitės diena",
+      "quietDays": "Dienos be neplanuotų išlaidų"
+    },
+    "purchases": {
+      "heading": "Didžiausi neplanuoti pirkiniai"
+    },
+    "planned": {
+      "heading": "Planuota ar spontaniška?",
+      "caption": "teko pasikartojantiems mokėjimams",
+      "recurring": "Pasikartojančios",
+      "unplanned": "Visa kita"
+    },
+    "changes": {
+      "heading": "Kas pasikeitė nuo {{year}} m.",
+      "increase": "Labiausiai išaugo",
+      "decrease": "Labiausiai sumažėjo",
+      "perMonth": "{{from}} → {{to}} per mėnesį"
+    },
+    "weekdays": {
+      "1": "Pirmadienis",
+      "2": "Antradienis",
+      "3": "Trečiadienis",
+      "4": "Ketvirtadienis",
+      "5": "Penktadienis",
+      "6": "Šeštadienis",
+      "7": "Sekmadienis"
+    }
   }
 }
