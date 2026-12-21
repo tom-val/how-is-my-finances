@@ -11,6 +11,7 @@ public sealed record RecurringExpense(
     int DayOfMonth,
     bool IsActive,
     bool IsManual,
+    string? Priority,
     DateTime CreatedAt,
     DateTime UpdatedAt
 );
@@ -26,6 +27,7 @@ public sealed record RecurringExpenseWithCategory(
     int DayOfMonth,
     bool IsActive,
     bool IsManual,
+    string? Priority,
     string CategoryName,
     string? CategoryIcon,
     DateTime CreatedAt,
@@ -39,7 +41,8 @@ public sealed record CreateRecurringExpenseRequest(
     string? Vendor,
     string? Comment,
     int DayOfMonth,
-    bool IsManual = false
+    bool IsManual = false,
+    string? Priority = null
 );
 
 public sealed record UpdateRecurringExpenseRequest(
@@ -50,5 +53,6 @@ public sealed record UpdateRecurringExpenseRequest(
     string? Comment,
     int? DayOfMonth,
     bool? IsActive,
-    bool? IsManual
+    bool? IsManual,
+    string? Priority = null
 );

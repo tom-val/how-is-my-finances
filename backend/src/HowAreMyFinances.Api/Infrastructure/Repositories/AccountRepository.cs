@@ -21,6 +21,7 @@ public sealed class AccountRepository : IAccountRepository
         "expenses",
         "incomes",
         "recurring_expenses",
+        "savings_entries",
         "months",
         "user_vendors",
         "categories",
@@ -46,6 +47,9 @@ public sealed class AccountRepository : IAccountRepository
             command.Parameters.AddWithValue("userId", userId);
             await command.ExecuteNonQueryAsync();
         }
+
+        // Membership, any invite they created, and the family itself when nobody is left in it.
+        await FamilyRepository.LeaveAsync(connection, transaction, userId);
 
         // profiles is keyed by the user id itself.
         await using (var profile = new NpgsqlCommand(

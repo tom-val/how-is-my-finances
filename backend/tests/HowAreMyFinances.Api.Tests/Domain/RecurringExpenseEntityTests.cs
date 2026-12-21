@@ -168,4 +168,25 @@ public class RecurringExpenseEntityTests
         Assert.False(result.IsSuccess);
         Assert.Contains("Day of month", result.Error!);
     }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("essential")]
+    [InlineData("nice_to_have")]
+    [InlineData("savings")]
+    public void Priority_WithKnownValueOrNull_IsAccepted(string? priority)
+    {
+        Assert.True(RecurringExpenseEntity.Create("Rent", 500m, Guid.NewGuid(), null, null, 1, priority).IsSuccess);
+        Assert.True(RecurringExpenseEntity.ValidateUpdate(null, null, null, priority).IsSuccess);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("Essential")]
+    [InlineData("niceToHave")]
+    public void Priority_WithUnknownValue_IsRejected(string priority)
+    {
+        Assert.Contains("Priority", RecurringExpenseEntity.Create("Rent", 500m, Guid.NewGuid(), null, null, 1, priority).Error!);
+        Assert.Contains("Priority", RecurringExpenseEntity.ValidateUpdate(null, null, null, priority).Error!);
+    }
 }

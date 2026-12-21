@@ -14,6 +14,7 @@ An **overview only**: nothing here changes either person's months, expenses or i
 
 ### Linking
 - One member creates an invite code (10 characters, single use, valid 7 days, newest replaces the previous one) and passes it on; the other enters it. Both sides therefore act before anything is shared.
+- A family is at most two people: creating an invite is refused with 409 once two are linked, so neither can let a third person in without the other agreeing.
 - A user is in at most one family. Joining is refused with 409 when the user already shares a family with someone else; a family where they are alone is replaced silently.
 - Leaving takes the member's own data with them, because recurring expenses and savings hang off `user_id`, not the family. The last one out deletes the family.
 - Without a partner the section works for one person.
@@ -31,7 +32,7 @@ RLS is enabled on all of them with own-row SELECT policies only; cross-member re
 | Method | Path | Body → response |
 |---|---|---|
 | GET | `/v1/family` | → `FamilyOverview` |
-| POST | `/v1/family/invite` | → `FamilyInvite`; creates the family when there is none |
+| POST | `/v1/family/invite` | → `FamilyInvite`; creates the family when there is none; 409 when already linked |
 | POST | `/v1/family/join` | `JoinFamilyRequest` → 204; 404 unknown or expired code, 409 already in a shared family or own code |
 | DELETE | `/v1/family/membership` | → 204; 404 when not in a family |
 | PUT | `/v1/family/recurring-expenses/{id}/priority` | `UpdatePriorityRequest` → 204; 404 when it is not a family member's item |
