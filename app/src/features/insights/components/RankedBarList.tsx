@@ -9,6 +9,8 @@ export interface RankedBarItem {
   key: string;
   label: string;
   value: number;
+  /** Share of the total (e.g. "12.5%"), shown muted after the amount. */
+  share?: string;
   /** Secondary line under the bar (what the PWA showed in its tooltip). */
   detail?: string;
 }
@@ -40,7 +42,7 @@ export function RankedBarList({ items, currency, opacity = 1, onItemPress }: Ran
             disabled={!onItemPress}
             onPress={onItemPress ? () => onItemPress(item, index) : undefined}
             accessibilityRole={onItemPress ? "button" : undefined}
-            accessibilityLabel={[item.label, amount, item.detail].filter(Boolean).join(", ")}
+            accessibilityLabel={[item.label, amount, item.share, item.detail].filter(Boolean).join(", ")}
             className={cn(
               "gap-1.5 rounded-md py-1.5",
               onItemPress && "-mx-2 px-2 active:bg-accent web:hover:bg-accent",
@@ -51,6 +53,9 @@ export function RankedBarList({ items, currency, opacity = 1, onItemPress }: Ran
                 {item.label}
               </Text>
               <Text className="text-sm font-medium">{amount}</Text>
+              {item.share ? (
+                <Text className="min-w-12 text-right text-xs text-muted-foreground">{item.share}</Text>
+              ) : null}
               {onItemPress ? <Icon as={ChevronRight} size={14} className="text-muted-foreground" /> : null}
             </View>
             <View className="h-3 flex-row">

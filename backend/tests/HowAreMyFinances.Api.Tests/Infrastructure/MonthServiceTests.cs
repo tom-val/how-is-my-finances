@@ -39,7 +39,7 @@ public class MonthServiceTests
     {
         // Arrange
         var created = Month();
-        var template = new RecurringExpense(Guid.NewGuid(), _userId, Guid.NewGuid(), "Rent", 500m, null, null, 5, true, false,
+        var template = new RecurringExpense(Guid.NewGuid(), _userId, Guid.NewGuid(), "Rent", 500m, null, null, 5, true, false, null,
             DateTime.UtcNow, DateTime.UtcNow);
         _monthRepository.GetByYearMonthAsync(_userId, 2026, 11).Returns((Month?)null);
         _monthRepository.CreateIfNotExistsAsync(_userId, new CreateMonthRequest(2026, 11, 0m)).Returns(created);

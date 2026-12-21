@@ -5,6 +5,7 @@ import {
   updateRecurringExpense,
   deleteRecurringExpense,
 } from "@/api/recurringExpenses";
+import { FAMILY_KEY } from "@/api/family";
 import type {
   CreateRecurringExpenseRequest,
   UpdateRecurringExpenseRequest,
@@ -25,6 +26,7 @@ export function useCreateRecurringExpense() {
       createRecurringExpense(request),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recurringExpenses"] });
+      queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
       queryClient.invalidateQueries({ queryKey: ["visibleVendors"] });
       queryClient.invalidateQueries({ queryKey: ["vendors"] });
     },
@@ -43,6 +45,7 @@ export function useUpdateRecurringExpense() {
     }) => updateRecurringExpense(id, request),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recurringExpenses"] });
+      queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
       queryClient.invalidateQueries({ queryKey: ["visibleVendors"] });
       queryClient.invalidateQueries({ queryKey: ["vendors"] });
     },
@@ -55,6 +58,7 @@ export function useDeleteRecurringExpense() {
     mutationFn: (id: string) => deleteRecurringExpense(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recurringExpenses"] });
+      queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
     },
   });
 }

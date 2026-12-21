@@ -22,7 +22,7 @@ public static class RecurringExpenseFunctions
     {
         var validation = RecurringExpenseEntity.Create(
             request.ItemName, request.Amount, request.CategoryId,
-            request.Vendor, request.Comment, request.DayOfMonth);
+            request.Vendor, request.Comment, request.DayOfMonth, request.Priority);
 
         if (!validation.IsSuccess)
             return Results.BadRequest(new { error = validation.Error });
@@ -36,7 +36,7 @@ public static class RecurringExpenseFunctions
                 new CreateRecurringExpenseRequest(
                     entity.ItemName, request.Amount, request.CategoryId,
                     request.Vendor, request.Comment, request.DayOfMonth,
-                    request.IsManual));
+                    request.IsManual, request.Priority));
             await vendorRepository.EnsureExistsAsync(userId, request.Vendor);
             return Results.Created($"/v1/recurring-expenses/{created.Id}", created);
         }
@@ -54,7 +54,7 @@ public static class RecurringExpenseFunctions
         IVendorRepository vendorRepository)
     {
         var validation = RecurringExpenseEntity.ValidateUpdate(
-            request.ItemName, request.Amount, request.DayOfMonth);
+            request.ItemName, request.Amount, request.DayOfMonth, request.Priority);
 
         if (!validation.IsSuccess)
             return Results.BadRequest(new { error = validation.Error });

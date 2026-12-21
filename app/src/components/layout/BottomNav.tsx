@@ -50,7 +50,10 @@ export function BottomNav({ state, navigateToTab }: BottomTabBarProps) {
               </View>
               <Text
                 numberOfLines={1}
-                className={cn("text-xs", active ? "font-medium text-primary" : "text-muted-foreground")}
+                // Six tabs leave 62 pt each on a 375 pt phone: the platform tab bars' 10 pt label size,
+                // and like theirs it doesn't grow far with the system font size.
+                maxFontSizeMultiplier={1.1}
+                className={cn("text-[10px] leading-4", active ? "font-medium text-primary" : "text-muted-foreground")}
               >
                 {t(item.labelKey)}
               </Text>

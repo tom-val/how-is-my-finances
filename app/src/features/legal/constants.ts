@@ -7,4 +7,4 @@
 export const LEGAL_CONTACT = "tomas@valiunas.dev";
 
 /** Bump when the substance of either legal page changes (ISO date, shown as-is). */
-export const LEGAL_LAST_UPDATED = "2026-11-01";
+export const LEGAL_LAST_UPDATED = "2026-12-21";

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { getAnalytics, getAnalyticsExpenses } from "@/api/analytics";
 
 export function useAnalytics(
@@ -6,10 +6,13 @@ export function useAnalytics(
   startMonth: number,
   endYear: number,
   endMonth: number,
+  excludeRecurring: boolean,
 ) {
   return useQuery({
-    queryKey: ["analytics", startYear, startMonth, endYear, endMonth],
-    queryFn: () => getAnalytics(startYear, startMonth, endYear, endMonth),
+    queryKey: ["analytics", startYear, startMonth, endYear, endMonth, excludeRecurring],
+    queryFn: () => getAnalytics(startYear, startMonth, endYear, endMonth, excludeRecurring),
+    // Changing the period or the filter updates the cards in place instead of flashing a spinner.
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -18,6 +21,7 @@ export function useAnalyticsExpenses(
   startMonth: number,
   endYear: number,
   endMonth: number,
+  excludeRecurring: boolean,
   categoryId?: string,
   vendor?: string,
 ) {
@@ -28,6 +32,7 @@ export function useAnalyticsExpenses(
       startMonth,
       endYear,
       endMonth,
+      excludeRecurring,
       categoryId,
       vendor,
     ],
@@ -37,6 +42,7 @@ export function useAnalyticsExpenses(
         startMonth,
         endYear,
         endMonth,
+        excludeRecurring,
         categoryId,
         vendor,
       ),

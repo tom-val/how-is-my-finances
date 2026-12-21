@@ -42,6 +42,7 @@ public class RecurringExpenseFunctionsTests
             DayOfMonth: 1,
             IsActive: true,
             IsManual: false,
+            Priority: null,
             CategoryName: "Housing",
             CategoryIcon: null,
             CreatedAt: DateTime.UtcNow,
@@ -174,6 +175,50 @@ public class RecurringExpenseFunctionsTests
 
         // Assert
         Assert.Equal(400, GetStatusCode(result));
+    }
+
+    [Fact]
+    public async Task Create_WithPriority_PassesItToRepository()
+    {
+        // Arrange
+        var request = new CreateRecurringExpenseRequest("Rent", 500m, Guid.NewGuid(), null, null, 1, Priority: "nice_to_have");
+        _recurringExpenseRepository.CreateAsync(_userId, Arg.Any<CreateRecurringExpenseRequest>())
+            .Returns(CreateTestRecurringExpense(_userId));
+
+        // Act
+        await RecurringExpenseFunctions.Create(CreateContext(), request, _recurringExpenseRepository, _vendorRepository);
+
+        // Assert
+        await _recurringExpenseRepository.Received(1).CreateAsync(_userId,
+            Arg.Is<CreateRecurringExpenseRequest>(r => r.Priority == "nice_to_have"));
+    }
+
+    [Fact]
+    public async Task Create_WithInvalidPriority_ReturnsBadRequest()
+    {
+        // Arrange
+        var request = new CreateRecurringExpenseRequest("Rent", 500m, Guid.NewGuid(), null, null, 1, Priority: "urgent");
+
+        // Act
+        var result = await RecurringExpenseFunctions.Create(CreateContext(), request, _recurringExpenseRepository, _vendorRepository);
+
+        // Assert
+        Assert.Equal(400, GetStatusCode(result));
+        await _recurringExpenseRepository.DidNotReceive().CreateAsync(Arg.Any<Guid>(), Arg.Any<CreateRecurringExpenseRequest>());
+    }
+
+    [Fact]
+    public async Task Update_WithInvalidPriority_ReturnsBadRequest()
+    {
+        // Arrange
+        var request = new UpdateRecurringExpenseRequest(null, null, null, null, null, null, null, null, Priority: "");
+
+        // Act
+        var result = await RecurringExpenseFunctions.Update(CreateContext(), Guid.NewGuid(), request, _recurringExpenseRepository, _vendorRepository);
+
+        // Assert
+        Assert.Equal(400, GetStatusCode(result));
+        await _recurringExpenseRepository.DidNotReceive().UpdateAsync(Arg.Any<Guid>(), Arg.Any<Guid>(), Arg.Any<UpdateRecurringExpenseRequest>());
     }
 
     [Fact]

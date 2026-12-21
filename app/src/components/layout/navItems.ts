@@ -1,4 +1,4 @@
-import { BarChart3, Calendar, Inbox, Repeat, Settings, type LucideIcon } from "lucide-react-native";
+import { BarChart3, Calendar, Inbox, Repeat, Settings, Users, type LucideIcon } from "lucide-react-native";
 
 /** The tab whose item shows the pending bank suggestions badge. */
 export const INBOX_ROUTE = "inbox";
@@ -9,5 +9,6 @@ export const NAV_ITEMS: { name: string; href: string; icon: LucideIcon; labelKey
   { name: INBOX_ROUTE, href: "/inbox", icon: Inbox, labelKey: "nav.inbox" },
   { name: "insights", href: "/insights", icon: BarChart3, labelKey: "nav.insights" },
   { name: "recurring", href: "/recurring", icon: Repeat, labelKey: "nav.recurring" },
+  { name: "family", href: "/family", icon: Users, labelKey: "nav.family" },
   { name: "(settings)", href: "/settings", icon: Settings, labelKey: "nav.settings" },
 ];

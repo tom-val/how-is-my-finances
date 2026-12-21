@@ -18,6 +18,7 @@ export default function AppLayout() {
         <Tabs.Screen name="inbox" />
         <Tabs.Screen name="insights" />
         <Tabs.Screen name="recurring" />
+        <Tabs.Screen name="family" />
         <Tabs.Screen name="(settings)" />
       </Tabs>
     </>

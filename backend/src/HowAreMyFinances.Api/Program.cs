@@ -47,7 +47,10 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
 builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
 builder.Services.AddScoped<IRecurringExpenseRepository, RecurringExpenseRepository>();
+builder.Services.AddScoped<IFamilyRepository, FamilyRepository>();
+builder.Services.AddScoped<ISavingsRepository, SavingsRepository>();
 builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
+builder.Services.AddScoped<IYearReviewRepository, YearReviewRepository>();
 builder.Services.AddScoped<IVendorRepository, VendorRepository>();
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddHttpClient<IAuthAdminClient, SupabaseAuthAdminClient>((services, client) =>
@@ -137,6 +140,18 @@ app.MapPost("/v1/recurring-expenses", RecurringExpenseFunctions.Create);
 app.MapPut("/v1/recurring-expenses/{id:guid}", RecurringExpenseFunctions.Update);
 app.MapDelete("/v1/recurring-expenses/{id:guid}", RecurringExpenseFunctions.Delete);
 
+// Family endpoints
+app.MapGet("/v1/family", FamilyFunctions.Get);
+app.MapPost("/v1/family/invite", FamilyFunctions.CreateInvite);
+app.MapPost("/v1/family/join", FamilyFunctions.Join);
+app.MapDelete("/v1/family/membership", FamilyFunctions.Leave);
+app.MapPut("/v1/family/recurring-expenses/{id:guid}/priority", FamilyFunctions.UpdatePriority);
+
+// Savings endpoints (read through the family overview)
+app.MapPost("/v1/savings", SavingsFunctions.Create);
+app.MapPut("/v1/savings/{id:guid}", SavingsFunctions.Update);
+app.MapDelete("/v1/savings/{id:guid}", SavingsFunctions.Delete);
+
 // Profile endpoints
 app.MapGet("/v1/profile", ProfileFunctions.Get);
 app.MapPut("/v1/profile", ProfileFunctions.Update);
@@ -144,6 +159,10 @@ app.MapPut("/v1/profile", ProfileFunctions.Update);
 // Analytics endpoints
 app.MapGet("/v1/analytics", AnalyticsFunctions.Get);
 app.MapGet("/v1/analytics/expenses", AnalyticsFunctions.GetExpenses);
+
+// Year review endpoints
+app.MapGet("/v1/year-review/{year:int}", YearReviewFunctions.Get);
+app.MapPost("/v1/year-review/{year:int}", YearReviewFunctions.Create);
 
 // Bank integration endpoints
 app.MapGet("/v1/bank/aspsps", BankFunctions.GetAspsps);

@@ -1,10 +1,14 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ActivityIndicator, useWindowDimensions, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { Label } from "@/components/ui/label";
 import { Screen } from "@/components/ui/screen";
+import { Switch } from "@/components/ui/switch";
 import { Text } from "@/components/ui/text";
 import { useMonths } from "@/features/months/hooks/useMonths";
 import { useProfile } from "@/features/settings/hooks/useProfile";
+import { YearReviewCard } from "@/features/yearReview/components/YearReviewCard";
+import { defaultReviewYear } from "@/features/yearReview/defaultYear";
 import { useTheme } from "@/theme/ThemeProvider";
 import { useAnalytics } from "../hooks/useInsights";
 import { TimePeriodSelector, type PresetKey } from "../components/TimePeriodSelector";
@@ -42,6 +46,8 @@ function getPresetRange(preset: Exclude<PresetKey, "custom">, earliestYear: numb
     }
     case "thisYear":
       return { startYear: currentYear, startMonth: 1, endYear: currentYear, endMonth: currentMonth };
+    case "lastYear":
+      return { startYear: currentYear - 1, startMonth: 1, endYear: currentYear - 1, endMonth: 12 };
     case "allTime":
       return { startYear: earliestYear, startMonth: earliestMonth, endYear: currentYear, endMonth: currentMonth };
   }
@@ -100,13 +106,15 @@ export function InsightsScreen() {
   const [startMonth, setStartMonth] = useState(defaultRange.startMonth);
   const [endYear, setEndYear] = useState(defaultRange.endYear);
   const [endMonth, setEndMonth] = useState(defaultRange.endMonth);
+  const [excludeRecurring, setExcludeRecurring] = useState(false);
   const [drillDown, setDrillDown] = useState<DrillDownFilter | null>(null);
 
   const {
     data: analytics,
     isLoading: isAnalyticsLoading,
+    isPlaceholderData: isAnalyticsOutdated,
     refetch: refetchAnalytics,
-  } = useAnalytics(startYear, startMonth, endYear, endMonth);
+  } = useAnalytics(startYear, startMonth, endYear, endMonth, excludeRecurring);
 
   function handlePresetChange(preset: PresetKey) {
     setActivePreset(preset);
@@ -140,11 +148,11 @@ export function InsightsScreen() {
 
   const trendData: MonthlyTrendData[] = useMemo(
     () =>
-      filteredMonths.map((m) => ({
-        label: `${t(`months.monthNames.${m.monthNumber}`)} ${m.year}`,
-        totalSpent: m.totalSpent,
+      (analytics?.monthlyTotals ?? []).map((m) => ({
+        label: `${t(`months.monthNames.${m.month}`)} ${m.year}`,
+        totalSpent: m.total,
       })),
-    [filteredMonths, t],
+    [analytics, t],
   );
 
   const incomeVsExpensesData: IncomeVsExpensesData[] = useMemo(
@@ -167,6 +175,11 @@ export function InsightsScreen() {
         {t("insights.title")}
       </Text>
 
+      {months && months.length > 0 && (
+        // Someone who started this year has no last year to look back on.
+        <YearReviewCard year={Math.max(defaultReviewYear(), earliestYear)} />
+      )}
+
       <TimePeriodSelector
         startYear={startYear}
         startMonth={startMonth}
@@ -178,40 +191,59 @@ export function InsightsScreen() {
         onCustomChange={handleCustomChange}
       />
 
+      <View className="flex-row items-center gap-3">
+        <Switch
+          checked={excludeRecurring}
+          onCheckedChange={setExcludeRecurring}
+          accessibilityLabel={t("insights.excludeRecurring")}
+        />
+        <Label className="shrink" onPress={() => setExcludeRecurring((previous) => !previous)}>
+          {t("insights.excludeRecurring")}
+        </Label>
+      </View>
+
       {isLoading ? (
         <View className="items-center justify-center py-12">
           <ActivityIndicator color={colours["muted-foreground"]} />
         </View>
       ) : (
-        <CardGrid>
-          {[
-            <InsightCard key="categories" title={t("insights.topCategories")}>
-              <CategorySpendingChart
-                data={analytics?.categoryTotals ?? []}
-                currency={currency}
-                onBarClick={(categoryId, categoryName) =>
-                  setDrillDown({ type: "category", id: categoryId, name: categoryName })
-                }
-              />
-            </InsightCard>,
-            <InsightCard key="expenses" title={t("insights.topExpenses")}>
-              <TopExpensesChart data={analytics?.topExpenses ?? []} currency={currency} />
-            </InsightCard>,
-            <InsightCard key="trend" title={t("insights.monthlyTrend")}>
-              <MonthlyTrendChart data={trendData} currency={currency} />
-            </InsightCard>,
-            <InsightCard key="vendors" title={t("insights.topVendors")}>
-              <TopVendorsChart
-                data={analytics?.vendorTotals ?? []}
-                currency={currency}
-                onBarClick={(vendor) => setDrillDown({ type: "vendor", id: vendor, name: vendor })}
-              />
-            </InsightCard>,
-            <InsightCard key="incomeVsExpenses" title={t("insights.incomeVsExpenses")}>
-              <IncomeVsExpensesChart data={incomeVsExpensesData} currency={currency} />
-            </InsightCard>,
-          ]}
-        </CardGrid>
+        // Dimmed while the numbers still belong to the previous period or filter.
+        <View style={{ opacity: isAnalyticsOutdated ? 0.6 : 1 }}>
+          <CardGrid>
+            {[
+              <InsightCard key="categories" title={t("insights.spendingByCategory")}>
+                <CategorySpendingChart
+                  data={analytics?.categoryTotals ?? []}
+                  currency={currency}
+                  onBarClick={(categoryId, categoryName) =>
+                    setDrillDown({ type: "category", id: categoryId, name: categoryName })
+                  }
+                />
+              </InsightCard>,
+              <InsightCard key="expenses" title={t("insights.topExpenses")}>
+                <TopExpensesChart data={analytics?.topExpenses ?? []} currency={currency} />
+              </InsightCard>,
+              <InsightCard key="trend" title={t("insights.monthlyTrend")}>
+                <MonthlyTrendChart data={trendData} currency={currency} />
+              </InsightCard>,
+              <InsightCard key="vendors" title={t("insights.topVendors")}>
+                <TopVendorsChart
+                  data={analytics?.vendorTotals ?? []}
+                  currency={currency}
+                  onBarClick={(vendor) => setDrillDown({ type: "vendor", id: vendor, name: vendor })}
+                />
+              </InsightCard>,
+              <InsightCard key="incomeVsExpenses" title={t("insights.incomeVsExpenses")}>
+                {excludeRecurring ? (
+                  <Text className="-mt-2 text-xs text-muted-foreground">
+                    {t("insights.incomeVsExpensesNote")}
+                  </Text>
+                ) : null}
+                <IncomeVsExpensesChart data={incomeVsExpensesData} currency={currency} />
+              </InsightCard>,
+            ]}
+          </CardGrid>
+        </View>
       )}
 
       <DrillDownSheet
@@ -221,6 +253,7 @@ export function InsightsScreen() {
         startMonth={startMonth}
         endYear={endYear}
         endMonth={endMonth}
+        excludeRecurring={excludeRecurring}
         currency={currency}
       />
     </Screen>

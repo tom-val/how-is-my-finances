@@ -25,7 +25,7 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             SELECT
                 r.id, r.user_id, r.category_id,
                 r.item_name, r.amount, r.vendor, r.comment,
-                r.day_of_month, r.is_active, r.is_manual,
+                r.day_of_month, r.is_active, r.is_manual, r.priority,
                 c.name AS category_name, c.icon AS category_icon,
                 r.created_at, r.updated_at
             FROM public.recurring_expenses r
@@ -56,14 +56,14 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
         await using var command = new NpgsqlCommand(
             """
             WITH inserted AS (
-                INSERT INTO public.recurring_expenses (user_id, category_id, item_name, amount, vendor, comment, day_of_month, is_manual)
-                VALUES (@userId, @categoryId, @itemName, @amount, @vendor, @comment, @dayOfMonth, @isManual)
+                INSERT INTO public.recurring_expenses (user_id, category_id, item_name, amount, vendor, comment, day_of_month, is_manual, priority)
+                VALUES (@userId, @categoryId, @itemName, @amount, @vendor, @comment, @dayOfMonth, @isManual, @priority)
                 RETURNING *
             )
             SELECT
                 i.id, i.user_id, i.category_id,
                 i.item_name, i.amount, i.vendor, i.comment,
-                i.day_of_month, i.is_active, i.is_manual,
+                i.day_of_month, i.is_active, i.is_manual, i.priority,
                 c.name AS category_name, c.icon AS category_icon,
                 i.created_at, i.updated_at
             FROM inserted i
@@ -79,6 +79,7 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
         command.Parameters.AddWithValue("comment", (object?)request.Comment ?? DBNull.Value);
         command.Parameters.AddWithValue("dayOfMonth", request.DayOfMonth);
         command.Parameters.AddWithValue("isManual", request.IsManual);
+        command.Parameters.AddWithValue("priority", (object?)request.Priority ?? DBNull.Value);
 
         await using var reader = await command.ExecuteReaderAsync();
         await reader.ReadAsync();
@@ -146,6 +147,12 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             parameters.Add(new NpgsqlParameter("isManual", request.IsManual.Value));
         }
 
+        if (request.Priority is not null)
+        {
+            setClauses.Add("priority = @priority");
+            parameters.Add(new NpgsqlParameter("priority", request.Priority));
+        }
+
         if (setClauses.Count == 0)
         {
             return await GetByIdAsync(connection, userId, id);
@@ -161,7 +168,7 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             SELECT
                 u.id, u.user_id, u.category_id,
                 u.item_name, u.amount, u.vendor, u.comment,
-                u.day_of_month, u.is_active, u.is_manual,
+                u.day_of_month, u.is_active, u.is_manual, u.priority,
                 c.name AS category_name, c.icon AS category_icon,
                 u.created_at, u.updated_at
             FROM updated u
@@ -210,7 +217,7 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             SELECT
                 id, user_id, category_id,
                 item_name, amount, vendor, comment,
-                day_of_month, is_active, is_manual,
+                day_of_month, is_active, is_manual, priority,
                 created_at, updated_at
             FROM public.recurring_expenses
             WHERE user_id = @userId AND is_active = true
@@ -238,7 +245,7 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             SELECT
                 r.id, r.user_id, r.category_id,
                 r.item_name, r.amount, r.vendor, r.comment,
-                r.day_of_month, r.is_active, r.is_manual,
+                r.day_of_month, r.is_active, r.is_manual, r.priority,
                 c.name AS category_name, c.icon AS category_icon,
                 r.created_at, r.updated_at
             FROM public.recurring_expenses r
@@ -273,10 +280,11 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             DayOfMonth: reader.GetInt32(7),
             IsActive: reader.GetBoolean(8),
             IsManual: reader.GetBoolean(9),
-            CategoryName: reader.GetString(10),
-            CategoryIcon: reader.IsDBNull(11) ? null : reader.GetString(11),
-            CreatedAt: reader.GetDateTime(12),
-            UpdatedAt: reader.GetDateTime(13)
+            Priority: reader.IsDBNull(10) ? null : reader.GetString(10),
+            CategoryName: reader.GetString(11),
+            CategoryIcon: reader.IsDBNull(12) ? null : reader.GetString(12),
+            CreatedAt: reader.GetDateTime(13),
+            UpdatedAt: reader.GetDateTime(14)
         );
     }
 
@@ -293,8 +301,9 @@ public sealed class RecurringExpenseRepository : IRecurringExpenseRepository
             DayOfMonth: reader.GetInt32(7),
             IsActive: reader.GetBoolean(8),
             IsManual: reader.GetBoolean(9),
-            CreatedAt: reader.GetDateTime(10),
-            UpdatedAt: reader.GetDateTime(11)
+            Priority: reader.IsDBNull(10) ? null : reader.GetString(10),
+            CreatedAt: reader.GetDateTime(11),
+            UpdatedAt: reader.GetDateTime(12)
         );
     }
 }

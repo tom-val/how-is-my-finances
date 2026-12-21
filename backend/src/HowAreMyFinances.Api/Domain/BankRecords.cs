@@ -25,6 +25,7 @@ public static class AiJobTypes
 {
     public const string CategoriseBankTransactions = "categorise_bank_transactions";
     public const string ParseBankNotifications = "parse_bank_notifications";
+    public const string YearReview = "year_review";
 }
 
 /// <summary>Error codes returned by the bank review repository operations.</summary>
