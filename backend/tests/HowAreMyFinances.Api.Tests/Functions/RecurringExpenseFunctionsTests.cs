@@ -43,6 +43,7 @@ public class RecurringExpenseFunctionsTests
             IsActive: true,
             IsManual: false,
             Priority: null,
+            ShowInFamily: true,
             CategoryName: "Housing",
             CategoryIcon: null,
             CreatedAt: DateTime.UtcNow,

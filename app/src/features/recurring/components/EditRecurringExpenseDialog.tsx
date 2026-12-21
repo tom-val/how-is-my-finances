@@ -40,6 +40,7 @@ export function EditRecurringExpenseDialog({
   const [comment, setComment] = useState(recurringExpense.comment ?? "");
   const [isManual, setIsManual] = useState(recurringExpense.isManual);
   const [priority, setPriority] = useState(recurringExpense.priority ?? null);
+  const [showInFamily, setShowInFamily] = useState(recurringExpense.showInFamily);
   const [error, setError] = useState<string | null>(null);
 
   const activeCategories = useMemo(
@@ -79,6 +80,7 @@ export function EditRecurringExpenseDialog({
           comment: comment.trim() || undefined,
           isManual,
           priority: priority ?? undefined,
+          showInFamily,
         },
       });
       onOpenChange(false);
@@ -152,6 +154,19 @@ export function EditRecurringExpenseDialog({
           checked={isManual}
           onCheckedChange={setIsManual}
           accessibilityLabel={t("recurring.isManual")}
+        />
+      </View>
+      <View className="flex-row items-center justify-between gap-2">
+        <View className="flex-1">
+          <Label>{t("recurring.showInFamily")}</Label>
+          <Text className="text-xs text-muted-foreground">
+            {t("recurring.showInFamilyDescription")}
+          </Text>
+        </View>
+        <Switch
+          checked={showInFamily}
+          onCheckedChange={setShowInFamily}
+          accessibilityLabel={t("recurring.showInFamily")}
         />
       </View>
       {error && <Text className="text-sm text-destructive">{error}</Text>}

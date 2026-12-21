@@ -36,7 +36,7 @@ public static class RecurringExpenseFunctions
                 new CreateRecurringExpenseRequest(
                     entity.ItemName, request.Amount, request.CategoryId,
                     request.Vendor, request.Comment, request.DayOfMonth,
-                    request.IsManual, request.Priority));
+                    request.IsManual, request.Priority, request.ShowInFamily));
             await vendorRepository.EnsureExistsAsync(userId, request.Vendor);
             return Results.Created($"/v1/recurring-expenses/{created.Id}", created);
         }

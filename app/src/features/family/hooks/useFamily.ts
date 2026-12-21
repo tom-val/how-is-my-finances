@@ -5,15 +5,19 @@ import { ApiError } from "@/api/client";
 import {
   FAMILY_KEY,
   createFamilyInvite,
+  createFamilyRecurringItem,
   createSavingsEntry,
+  deleteFamilyRecurringItem,
   deleteSavingsEntry,
   getFamilyOverview,
   joinFamily,
   leaveFamily,
   updateFamilyExpensePriority,
+  updateFamilyRecurringItem,
   updateSavingsEntry,
 } from "@/api/family";
-import type { SaveSavingsEntryRequest } from "@shared/types/family";
+import { updateRecurringExpense } from "@/api/recurringExpenses";
+import type { SaveFamilyRecurringItemRequest, SaveSavingsEntryRequest } from "@shared/types/family";
 import type { ExpensePriority } from "@shared/types/recurringExpense";
 
 /**
@@ -43,6 +47,41 @@ export function useUpdateFamilyPriority() {
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: ["recurringExpenses"] });
       return queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+/** Shows or hides one of the user's own recurring expenses. Pending until the overview is refetched. */
+export function useSetShownInFamily() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, shown }: { id: string; shown: boolean }) =>
+      updateRecurringExpense(id, { showInFamily: shown }),
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: ["recurringExpenses"] });
+      return queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+/** Creates a custom item, or replaces the one with `id`. */
+export function useSaveFamilyRecurringItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, request }: { id?: string; request: SaveFamilyRecurringItemRequest }) =>
+      id ? updateFamilyRecurringItem(id, request) : createFamilyRecurringItem(request),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+export function useDeleteFamilyRecurringItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deleteFamilyRecurringItem(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
     },
   });
 }

@@ -7,16 +7,20 @@ export interface FamilyMember {
   isMe: boolean;
 }
 
-/** An active recurring expense of any family member. */
+/** An active recurring expense of any family member, or an item added only to the family overview. */
 export interface FamilyRecurringExpense {
   id: string;
   userId: string;
   itemName: string;
   amount: number;
-  dayOfMonth: number;
-  categoryName: string;
+  /** Null for custom items. */
+  dayOfMonth: number | null;
+  /** Null for custom items. */
+  categoryName: string | null;
   /** Null until someone in the family classifies it. */
   priority: ExpensePriority | null;
+  /** Exists only in the family overview and never creates an expense; its owner can edit it here. */
+  isCustom: boolean;
 }
 
 export type SavingsKind =
@@ -45,6 +49,8 @@ export interface FamilyOverview {
   /** Always contains the caller, first. Just the caller when they have not linked with anyone. */
   members: FamilyMember[];
   recurringExpenses: FamilyRecurringExpense[];
+  /** The caller's own recurring expenses they keep out of the family overview. Nobody else gets these. */
+  hiddenRecurringExpenses: FamilyRecurringExpense[];
   savings: SavingsEntry[];
 }
 
@@ -59,6 +65,13 @@ export interface JoinFamilyRequest {
 
 export interface UpdatePriorityRequest {
   priority: ExpensePriority;
+}
+
+/** Used for both create and update (full replacement). */
+export interface SaveFamilyRecurringItemRequest {
+  itemName: string;
+  amount: number;
+  priority: ExpensePriority | null;
 }
 
 /** Used for both create and update (full replacement). */

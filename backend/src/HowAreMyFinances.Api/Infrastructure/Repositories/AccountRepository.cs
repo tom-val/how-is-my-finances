@@ -21,6 +21,7 @@ public sealed class AccountRepository : IAccountRepository
         "expenses",
         "incomes",
         "recurring_expenses",
+        "family_recurring_items",
         "savings_entries",
         "months",
         "user_vendors",

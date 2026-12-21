@@ -28,6 +28,7 @@ public sealed record RecurringExpenseWithCategory(
     bool IsActive,
     bool IsManual,
     string? Priority,
+    bool ShowInFamily,
     string CategoryName,
     string? CategoryIcon,
     DateTime CreatedAt,
@@ -42,7 +43,8 @@ public sealed record CreateRecurringExpenseRequest(
     string? Comment,
     int DayOfMonth,
     bool IsManual = false,
-    string? Priority = null
+    string? Priority = null,
+    bool ShowInFamily = true
 );
 
 public sealed record UpdateRecurringExpenseRequest(
@@ -54,5 +56,6 @@ public sealed record UpdateRecurringExpenseRequest(
     int? DayOfMonth,
     bool? IsActive,
     bool? IsManual,
-    string? Priority = null
+    string? Priority = null,
+    bool? ShowInFamily = null
 );

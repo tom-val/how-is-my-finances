@@ -1,7 +1,9 @@
 import type {
   FamilyInvite,
   FamilyOverview,
+  FamilyRecurringExpense,
   JoinFamilyRequest,
+  SaveFamilyRecurringItemRequest,
   SaveSavingsEntryRequest,
   SavingsEntry,
   UpdatePriorityRequest,
@@ -28,10 +30,27 @@ export function leaveFamily(): Promise<void> {
   return apiDelete("/v1/family/membership");
 }
 
-/** Works for any family member's recurring expense, not just the caller's own. */
+/** Works for any family member's recurring expense or custom item, not just the caller's own. */
 export function updateFamilyExpensePriority(id: string, priority: ExpensePriority): Promise<void> {
   const request: UpdatePriorityRequest = { priority };
   return apiPut<void>(`/v1/family/recurring-expenses/${id}/priority`, request);
+}
+
+export function createFamilyRecurringItem(
+  request: SaveFamilyRecurringItemRequest,
+): Promise<FamilyRecurringExpense> {
+  return apiPost<FamilyRecurringExpense>("/v1/family/recurring-items", request);
+}
+
+export function updateFamilyRecurringItem(
+  id: string,
+  request: SaveFamilyRecurringItemRequest,
+): Promise<FamilyRecurringExpense> {
+  return apiPut<FamilyRecurringExpense>(`/v1/family/recurring-items/${id}`, request);
+}
+
+export function deleteFamilyRecurringItem(id: string): Promise<void> {
+  return apiDelete(`/v1/family/recurring-items/${id}`);
 }
 
 export function createSavingsEntry(request: SaveSavingsEntryRequest): Promise<SavingsEntry> {

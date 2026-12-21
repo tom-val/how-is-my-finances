@@ -13,6 +13,8 @@ export interface RecurringExpense {
   isManual: boolean;
   /** Null until classified. */
   priority: ExpensePriority | null;
+  /** False keeps it out of the family overview, for the user as well as their partner. */
+  showInFamily: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -31,6 +33,8 @@ export interface CreateRecurringExpenseRequest {
   dayOfMonth: number;
   isManual?: boolean;
   priority?: ExpensePriority;
+  /** Defaults to true when creating. */
+  showInFamily?: boolean;
 }
 
 export interface UpdateRecurringExpenseRequest {
@@ -43,4 +47,5 @@ export interface UpdateRecurringExpenseRequest {
   isActive?: boolean;
   isManual?: boolean;
   priority?: ExpensePriority;
+  showInFamily?: boolean;
 }

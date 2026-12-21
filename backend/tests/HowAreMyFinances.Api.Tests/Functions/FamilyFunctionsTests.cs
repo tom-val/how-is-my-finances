@@ -30,7 +30,7 @@ public class FamilyFunctionsTests
     public async Task Get_ReturnsOverviewOfCaller()
     {
         // Arrange
-        var overview = new FamilyOverview([new FamilyMember(_userId, null, true)], [], []);
+        var overview = new FamilyOverview([new FamilyMember(_userId, null, true)], [], [], []);
         _familyRepository.GetOverviewAsync(_userId).Returns(overview);
 
         // Act
