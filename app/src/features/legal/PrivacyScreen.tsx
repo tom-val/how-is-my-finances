@@ -28,7 +28,8 @@ const EN: LegalDoc = {
           bullets: [
             "Account: your email address and password, used to sign in. The password is handled by our authentication provider (Supabase Auth) and stored only as a one-way hash.",
             "Profile and settings: your display name, preferred language and currency. Theme and accent colour stay on your device.",
-            "Your budget: the months you create with their salary and notes, expenses (item, amount, category, vendor, date, comment, paid or not), incomes, categories, vendors and recurring expense templates, with their priority (essential, nice to have or savings) if you set one.",
+            "Your budget: the months you create with their salary and notes, expenses (item, amount, category, vendor, date, comment, paid or not), incomes, categories, vendors and recurring expense templates, with their priority (essential, nice to have or savings) if you set one and whether they are shown in Family.",
+            "Family items (optional): monthly costs you add only to the Family section, with their name, amount and priority.",
             "Savings entries (optional): what kind of savings they are, where they are kept (for example a bank or pension fund), and the amount and note if you add them. Please don't put account numbers there.",
             "Family link (optional): which accounts are linked as a family and since when, and the invite code you create, with its expiry date.",
             "Bank connection (optional, only if you connect a bank): which bank you connected, the consent's validity date, your account names, the account currency, a masked account number (only the last four digits are kept) and a one-way hash of the full account number, used only to recognise transfers between your own accounts.",
@@ -93,8 +94,8 @@ const EN: LegalDoc = {
         },
         {
           bullets: [
-            "The people you link with see your display name, all your active recurring expenses (name, amount, day of the month, category and priority) and all your savings entries (kind, place, amount and note), including those you add later. You see the same of theirs.",
-            "They can set the priority of your recurring expenses, but cannot change anything else of yours.",
+            "The people you link with see your display name, your active recurring expenses (name, amount, day of the month, category and priority) except those you hide from Family, the items you add only to Family, and all your savings entries (kind, place, amount and note), including those you add later. You see the same of theirs.",
+            "They can set the priority of the recurring expenses and Family items they see, but cannot change anything else of yours. They are not told that you have hidden something.",
             "They do not see your email address, months, salary, incomes, other expenses or bank data.",
             "You can leave the family at any time in the Family section. Sharing then stops straight away in both directions, and your data stays in your account. We cannot take back what the other person has already seen or noted down.",
           ],
@@ -165,7 +166,8 @@ const LT: LegalDoc = {
           bullets: [
             "Paskyra: el. pašto adresas ir slaptažodis prisijungimui. Slaptažodį tvarko autentifikacijos paslaugų teikėjas (Supabase Auth), jis saugomas tik kaip negrįžtama maiša (hash).",
             "Profilis ir nustatymai: rodomas vardas, pageidaujama kalba ir valiuta. Tema ir akcento spalva lieka jūsų įrenginyje.",
-            "Jūsų biudžetas: sukurti mėnesiai su atlyginimu ir pastabomis, išlaidos (pavadinimas, suma, kategorija, vieta, data, komentaras, apmokėta ar ne), pajamos, kategorijos, pardavėjai ir pasikartojančių išlaidų šablonai su jų prioritetu (privaloma, „nice to have“ ar taupymas), jei jį nustatote.",
+            "Jūsų biudžetas: sukurti mėnesiai su atlyginimu ir pastabomis, išlaidos (pavadinimas, suma, kategorija, vieta, data, komentaras, apmokėta ar ne), pajamos, kategorijos, pardavėjai ir pasikartojančių išlaidų šablonai su jų prioritetu (privaloma, „nice to have“ ar taupymas), jei jį nustatote, ir tuo, ar jie rodomi šeimos skiltyje.",
+            "Šeimos įrašai (neprivaloma): mėnesio išlaidos, kurias pridedate tik skiltyje „Šeima“, su pavadinimu, suma ir prioritetu.",
             "Santaupų įrašai (neprivaloma): santaupų rūšis, kur jos laikomos (pvz., bankas ar pensijų fondas), taip pat suma ir pastaba, jei jas nurodote. Sąskaitų numerių ten nerašykite.",
             "Šeimos ryšys (neprivaloma): kurios paskyros susietos kaip šeima ir nuo kada, taip pat jūsų sukurtas pakvietimo kodas ir jo galiojimo data.",
             "Banko ryšys (neprivaloma, tik prijungus banką): kurį banką prijungėte, sutikimo galiojimo data, sąskaitų pavadinimai, sąskaitos valiuta, užmaskuotas sąskaitos numeris (saugomi tik paskutiniai keturi skaitmenys) ir negrįžtama viso numerio maiša, naudojama tik pervedimams tarp jūsų pačių sąskaitų atpažinti.",
@@ -230,8 +232,8 @@ const LT: LegalDoc = {
         },
         {
           bullets: [
-            "Žmonės, su kuriais susiejate paskyrą, mato jūsų rodomą vardą, visas aktyvias pasikartojančias išlaidas (pavadinimą, sumą, mėnesio dieną, kategoriją ir prioritetą) ir visus santaupų įrašus (rūšį, vietą, sumą ir pastabą), įskaitant pridėtus vėliau. Jūs matote tuos pačius jų duomenis.",
-            "Jie gali nustatyti jūsų pasikartojančių išlaidų prioritetą, bet nieko kito jūsų duomenyse pakeisti negali.",
+            "Žmonės, su kuriais susiejate paskyrą, mato jūsų rodomą vardą, aktyvias pasikartojančias išlaidas (pavadinimą, sumą, mėnesio dieną, kategoriją ir prioritetą), išskyrus tas, kurias paslepiate, tik šeimos skiltyje pridėtus įrašus ir visus santaupų įrašus (rūšį, vietą, sumą ir pastabą), įskaitant pridėtus vėliau. Jūs matote tuos pačius jų duomenis.",
+            "Jie gali nustatyti matomų pasikartojančių išlaidų ir šeimos įrašų prioritetą, bet nieko kito jūsų duomenyse pakeisti negali. Apie tai, kad ką nors paslėpėte, jiems nepranešame.",
             "Jie nemato jūsų el. pašto adreso, mėnesių, atlyginimo, pajamų, kitų išlaidų ir banko duomenų.",
             "Atsieti paskyrą galite bet kada skiltyje „Šeima“. Tada abipusis dalijimasis iškart nutrūksta, o jūsų duomenys lieka jūsų paskyroje. To, ką kitas žmogus jau pamatė ar užsirašė, atšaukti negalime.",
           ],

@@ -48,6 +48,7 @@ builder.Services.AddScoped<IExpenseRepository, ExpenseRepository>();
 builder.Services.AddScoped<IIncomeRepository, IncomeRepository>();
 builder.Services.AddScoped<IRecurringExpenseRepository, RecurringExpenseRepository>();
 builder.Services.AddScoped<IFamilyRepository, FamilyRepository>();
+builder.Services.AddScoped<IFamilyRecurringItemRepository, FamilyRecurringItemRepository>();
 builder.Services.AddScoped<ISavingsRepository, SavingsRepository>();
 builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
 builder.Services.AddScoped<IYearReviewRepository, YearReviewRepository>();
@@ -146,6 +147,9 @@ app.MapPost("/v1/family/invite", FamilyFunctions.CreateInvite);
 app.MapPost("/v1/family/join", FamilyFunctions.Join);
 app.MapDelete("/v1/family/membership", FamilyFunctions.Leave);
 app.MapPut("/v1/family/recurring-expenses/{id:guid}/priority", FamilyFunctions.UpdatePriority);
+app.MapPost("/v1/family/recurring-items", FamilyRecurringItemFunctions.Create);
+app.MapPut("/v1/family/recurring-items/{id:guid}", FamilyRecurringItemFunctions.Update);
+app.MapDelete("/v1/family/recurring-items/{id:guid}", FamilyRecurringItemFunctions.Delete);
 
 // Savings endpoints (read through the family overview)
 app.MapPost("/v1/savings", SavingsFunctions.Create);

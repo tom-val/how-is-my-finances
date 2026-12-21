@@ -27,6 +27,9 @@ public interface IFamilyRepository
     /// <summary>False when the caller is not in a family.</summary>
     Task<bool> LeaveAsync(Guid userId);
 
-    /// <summary>False unless the item belongs to the caller or a member of the caller's family.</summary>
-    Task<bool> UpdatePriorityAsync(Guid userId, Guid recurringExpenseId, string priority);
+    /// <summary>
+    /// Covers recurring expenses and custom items. False unless the item belongs to the caller, or to a member
+    /// of the caller's family who has not hidden it.
+    /// </summary>
+    Task<bool> UpdatePriorityAsync(Guid userId, Guid itemId, string priority);
 }

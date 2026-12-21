@@ -39,7 +39,7 @@ public sealed class FamilyRepository : IFamilyRepository
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync();
 
-        // One snapshot, so the three lists agree on who is in the family.
+        // One snapshot, so the lists agree on who is in the family.
         await using var transaction = await connection.BeginTransactionAsync(IsolationLevel.RepeatableRead);
 
         var members = await ReadAllAsync(connection, transaction, userId,
@@ -57,20 +57,28 @@ public sealed class FamilyRepository : IFamilyRepository
 
         var recurringExpenses = await ReadAllAsync(connection, transaction, userId,
             $"""
-            SELECT r.id, r.user_id, r.item_name, r.amount, r.day_of_month, c.name, r.priority
+            SELECT r.id, r.user_id, r.item_name, r.amount, r.day_of_month, c.name, r.priority, false AS is_custom
             FROM public.recurring_expenses r
             INNER JOIN public.categories c ON c.id = r.category_id
-            WHERE r.is_active = true AND r.user_id IN ({VisibleUserIds})
-            ORDER BY r.day_of_month, r.item_name, r.id
+            WHERE r.is_active AND r.show_in_family AND r.user_id IN ({VisibleUserIds})
+            UNION ALL
+            SELECT i.id, i.user_id, i.item_name, i.amount, NULL, NULL, i.priority, true
+            FROM public.family_recurring_items i
+            WHERE i.user_id IN ({VisibleUserIds})
+            ORDER BY day_of_month, item_name, id
             """,
-            reader => new FamilyRecurringExpense(
-                Id: reader.GetGuid(0),
-                UserId: reader.GetGuid(1),
-                ItemName: reader.GetString(2),
-                Amount: reader.GetDecimal(3),
-                DayOfMonth: reader.GetInt32(4),
-                CategoryName: reader.GetString(5),
-                Priority: reader.IsDBNull(6) ? null : reader.GetString(6)));
+            ReadRecurringExpense);
+
+        // The caller's own only, so that hiding something does not tell the other member about it.
+        var hiddenRecurringExpenses = await ReadAllAsync(connection, transaction, userId,
+            """
+            SELECT r.id, r.user_id, r.item_name, r.amount, r.day_of_month, c.name, r.priority, false
+            FROM public.recurring_expenses r
+            INNER JOIN public.categories c ON c.id = r.category_id
+            WHERE r.is_active AND NOT r.show_in_family AND r.user_id = @userId
+            ORDER BY r.item_name, r.id
+            """,
+            ReadRecurringExpense);
 
         var savings = await ReadAllAsync(connection, transaction, userId,
             $"""
@@ -82,7 +90,7 @@ public sealed class FamilyRepository : IFamilyRepository
             SavingsRepository.ReadSavingsEntry);
 
         await transaction.CommitAsync();
-        return new FamilyOverview(members, recurringExpenses, savings);
+        return new FamilyOverview(members, recurringExpenses, hiddenRecurringExpenses, savings);
     }
 
     public async Task<FamilyInvite?> CreateInviteAsync(Guid userId, string code)
@@ -182,23 +190,32 @@ public sealed class FamilyRepository : IFamilyRepository
         return left;
     }
 
-    public async Task<bool> UpdatePriorityAsync(Guid userId, Guid recurringExpenseId, string priority)
+    public async Task<bool> UpdatePriorityAsync(Guid userId, Guid itemId, string priority)
     {
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync();
 
         await using var command = new NpgsqlCommand(
             $"""
-            UPDATE public.recurring_expenses
-            SET priority = @priority
-            WHERE id = @id AND user_id IN ({VisibleUserIds})
+            WITH expense AS (
+                UPDATE public.recurring_expenses
+                SET priority = @priority
+                WHERE id = @id AND user_id IN ({VisibleUserIds}) AND (show_in_family OR user_id = @userId)
+                RETURNING id
+            ), custom_item AS (
+                UPDATE public.family_recurring_items
+                SET priority = @priority
+                WHERE id = @id AND user_id IN ({VisibleUserIds})
+                RETURNING id
+            )
+            SELECT EXISTS (SELECT 1 FROM expense UNION ALL SELECT 1 FROM custom_item)
             """,
             connection);
-        command.Parameters.AddWithValue("id", recurringExpenseId);
+        command.Parameters.AddWithValue("id", itemId);
         command.Parameters.AddWithValue("userId", userId);
         command.Parameters.AddWithValue("priority", priority);
 
-        return await command.ExecuteNonQueryAsync() > 0;
+        return (bool)(await command.ExecuteScalarAsync())!;
     }
 
     /// <summary>
@@ -270,6 +287,18 @@ public sealed class FamilyRepository : IFamilyRepository
         command.Parameters.AddWithValue("familyId", familyId);
         await command.ExecuteNonQueryAsync();
     }
+
+    /// <summary>Expects id, user_id, item_name, amount, day_of_month, category name, priority, is_custom.</summary>
+    private static FamilyRecurringExpense ReadRecurringExpense(NpgsqlDataReader reader) =>
+        new(
+            Id: reader.GetGuid(0),
+            UserId: reader.GetGuid(1),
+            ItemName: reader.GetString(2),
+            Amount: reader.GetDecimal(3),
+            DayOfMonth: reader.IsDBNull(4) ? null : reader.GetInt32(4),
+            CategoryName: reader.IsDBNull(5) ? null : reader.GetString(5),
+            Priority: reader.IsDBNull(6) ? null : reader.GetString(6),
+            IsCustom: reader.GetBoolean(7));
 
     private static async Task<IReadOnlyList<T>> ReadAllAsync<T>(
         NpgsqlConnection connection, NpgsqlTransaction transaction, Guid userId,
