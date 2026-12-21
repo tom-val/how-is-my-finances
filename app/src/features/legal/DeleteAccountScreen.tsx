@@ -36,7 +36,8 @@ const EN: LegalDoc = {
         {
           bullets: [
             "Your sign-in (email and password) and profile.",
-            "Your months, expenses, incomes, categories, vendors and recurring expenses.",
+            "Your months, expenses, incomes, categories, vendors, recurring expenses and savings entries.",
+            "Your family link and any invite code. The people you were linked with stop seeing your data and keep their own.",
             "Bank connections (the consent is revoked at Enable Banking), imported transactions, notification data, suggestions and rules.",
           ],
         },
@@ -71,7 +72,8 @@ const LT: LegalDoc = {
         {
           bullets: [
             "Jūsų prisijungimas (el. paštas ir slaptažodis) ir profilis.",
-            "Jūsų mėnesiai, išlaidos, pajamos, kategorijos, pardavėjai ir pasikartojančios išlaidos.",
+            "Jūsų mėnesiai, išlaidos, pajamos, kategorijos, pardavėjai, pasikartojančios išlaidos ir santaupų įrašai.",
+            "Jūsų šeimos ryšys ir pakvietimo kodas. Žmonės, su kuriais buvote susieję paskyrą, nebematys jūsų duomenų, o jų pačių duomenys liks.",
             "Banko ryšiai (sutikimas atšaukiamas Enable Banking), importuotos operacijos, pranešimų duomenys, pasiūlymai ir taisyklės.",
           ],
         },

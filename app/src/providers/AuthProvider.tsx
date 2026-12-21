@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Platform } from "react-native";
 import * as Linking from "expo-linking";
 import type { Session, User } from "@supabase/supabase-js";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { AuthContext } from "./AuthContext";
 
@@ -30,10 +31,30 @@ async function adoptSessionFromUrl(url: string | null) {
   await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
 }
 
+/**
+ * Forgets everything fetched for a user once they are no longer the one signed in, however that
+ * happened (log out, expired session, another tab), so the next account never sees their data.
+ */
+function useClearCacheOnUserChange(userId: string | null) {
+  const queryClient = useQueryClient();
+  const cachedFor = useRef<string | null>(null);
+
+  // An effect, so that on sign-out the signed-in screens are gone and can't refetch without a session.
+  useEffect(() => {
+    const previous = cachedFor.current;
+    cachedFor.current = userId;
+    if (!previous || previous === userId) return;
+    // Straight from one user to another: the screens are still mounted, so refetch for the new one.
+    if (userId) void queryClient.resetQueries();
+    else queryClient.clear();
+  }, [userId, queryClient]);
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  useClearCacheOnUserChange(user?.id ?? null);
 
   useEffect(() => {
     let cancelled = false;

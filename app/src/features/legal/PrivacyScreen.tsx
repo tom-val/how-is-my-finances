@@ -11,7 +11,7 @@ import { LegalLayout, usePickLanguage, type LegalDoc } from "./LegalLayout";
 const EN: LegalDoc = {
   title: "Privacy policy",
   intro:
-    "Finansai is a personal budgeting app: you record your monthly salary, expenses and incomes, and you can optionally let it suggest expenses from your bank transactions. This policy explains what personal data Finansai handles, why, who helps us process it and the rights you have. There is no advertising, no tracking and no analytics.",
+    "Finansai is a personal budgeting app: you record your monthly salary, expenses and incomes, and you can optionally let it suggest expenses from your bank transactions or link with your partner to see your recurring costs and savings together. This policy explains what personal data Finansai handles, why, who helps us process it and the rights you have. There is no advertising, no tracking and no analytics.",
   sections: [
     {
       heading: "1. Who is responsible",
@@ -28,7 +28,9 @@ const EN: LegalDoc = {
           bullets: [
             "Account: your email address and password, used to sign in. The password is handled by our authentication provider (Supabase Auth) and stored only as a one-way hash.",
             "Profile and settings: your display name, preferred language and currency. Theme and accent colour stay on your device.",
-            "Your budget: the months you create with their salary and notes, expenses (item, amount, category, vendor, date, comment, paid or not), incomes, categories, vendors and recurring expense templates.",
+            "Your budget: the months you create with their salary and notes, expenses (item, amount, category, vendor, date, comment, paid or not), incomes, categories, vendors and recurring expense templates, with their priority (essential, nice to have or savings) if you set one.",
+            "Savings entries (optional): what kind of savings they are, where they are kept (for example a bank or pension fund), and the amount and note if you add them. Please don't put account numbers there.",
+            "Family link (optional): which accounts are linked as a family and since when, and the invite code you create, with its expiry date.",
             "Bank connection (optional, only if you connect a bank): which bank you connected, the consent's validity date, your account names, the account currency, a masked account number (only the last four digits are kept) and a one-way hash of the full account number, used only to recognise transfers between your own accounts.",
             "Bank transactions (only with a bank connection): for each imported transaction its amount, currency, direction (in or out), booking date and status, the counterparty name, the payment description, the merchant category code and the full transaction record as the bank sent it.",
             "Bank notifications (Android only, only if you choose \"Bank notifications\" as the transaction source): the title, text and time of notifications posted by the Swedbank app on your phone. Notifications from any other app are ignored on the device and never stored or sent.",
@@ -45,7 +47,7 @@ const EN: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "To provide the app you signed up for: storing your budget and showing it on your devices (performance of a contract, GDPR Art. 6(1)(b)).",
+            "To provide the app you signed up for: storing your budget and showing it on your devices, and, if you link with your family, showing each of you the shared data described in section 6 (performance of a contract, GDPR Art. 6(1)(b)).",
             "To import bank transactions and read bank notifications, and to suggest expenses from them: only after you connect a bank or turn on notification reading (your consent, Art. 6(1)(a)). You can withdraw consent at any time by disconnecting the bank or switching the source back, without affecting earlier processing.",
             "To keep the service secure and working, for example error logs (legitimate interests, Art. 6(1)(f)).",
           ],
@@ -76,16 +78,32 @@ const EN: LegalDoc = {
           ],
         },
         {
-          p: "We do not sell your data or share it with anyone else, except where the law requires it.",
+          p: "We do not sell your data. Apart from these providers and the people you link with as family (section 6), we do not share it with anyone, except where the law requires it.",
         },
       ],
     },
     {
-      heading: "6. How long we keep it",
+      heading: "6. Sharing with your family",
+      blocks: [
+        {
+          p: "You can link your account with your partner's in the Family section. It happens only when one of you creates an invite code and the other enters it; a code works once and for 7 days. Until then nobody else sees your data.",
+        },
+        {
+          bullets: [
+            "The people you link with see your display name, all your active recurring expenses (name, amount, day of the month, category and priority) and all your savings entries (kind, place, amount and note), including those you add later. You see the same of theirs.",
+            "They can set the priority of your recurring expenses, but cannot change anything else of yours.",
+            "They do not see your email address, months, salary, incomes, other expenses or bank data.",
+            "You can leave the family at any time in the Family section. Sharing then stops straight away in both directions, and your data stays in your account. We cannot take back what the other person has already seen or noted down.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "7. How long we keep it",
       blocks: [
         {
           bullets: [
-            "Your budget, bank transactions, suggestions and rules: for as long as you have an account.",
+            "Your budget, savings entries, bank transactions, suggestions and rules: for as long as you have an account.",
             "A bank connection stops working when its consent expires (at most 180 days, depending on the bank) or when you disconnect it; the transactions already imported stay in your account until you delete them or the account.",
             "Notifications waiting on your phone are deleted from it as soon as they are uploaded.",
             "When you delete your account, its data is erased; copies in our database provider's backups expire within their retention period.",
@@ -94,7 +112,7 @@ const EN: LegalDoc = {
       ],
     },
     {
-      heading: "7. Your rights",
+      heading: "8. Your rights",
       blocks: [
         {
           p: `You can ask for access to your data, a copy in a portable format, correction, erasure, restriction, or object to processing based on legitimate interests, and you can withdraw consent at any time. You can delete your account and all its data yourself in Settings → Account → Delete account (or at finances.valiunas.dev/delete-account). For anything else write to ${LEGAL_CONTACT}; we reply within one month. You can also complain to the Lithuanian State Data Protection Inspectorate (vdai.lrv.lt) or the authority where you live.`,
@@ -102,19 +120,19 @@ const EN: LegalDoc = {
       ],
     },
     {
-      heading: "8. Security",
+      heading: "9. Security",
       blocks: [
         {
-          p: "Data is encrypted in transit (HTTPS) and at rest with our providers. Access to your data in the database is limited to your own account. On your phone your session is kept in the app's private storage.",
+          p: "Data is encrypted in transit (HTTPS) and at rest with our providers. Only your own account has access to your data, apart from what section 6 describes, which the people you have linked with as family can also see for as long as you are linked. On your phone your session is kept in the app's private storage.",
         },
       ],
     },
     {
-      heading: "9. Children",
+      heading: "10. Children",
       blocks: [{ p: "Finansai is not intended for anyone under 16." }],
     },
     {
-      heading: "10. Changes",
+      heading: "11. Changes",
       blocks: [
         {
           p: "When this policy changes in substance we update the date at the top and, for significant changes, tell you in the app.",
@@ -127,7 +145,7 @@ const EN: LegalDoc = {
 const LT: LegalDoc = {
   title: "Privatumo politika",
   intro:
-    "Finansai – asmeninio biudžeto programėlė: joje fiksuojate mėnesio atlyginimą, išlaidas ir pajamas, o jei norite – leidžiate jai siūlyti išlaidas pagal jūsų banko operacijas. Ši politika paaiškina, kokius asmens duomenis Finansai tvarko, kodėl, kas padeda juos tvarkyti ir kokias teises turite. Jokios reklamos, sekimo ar analitikos.",
+    "Finansai – asmeninio biudžeto programėlė: joje fiksuojate mėnesio atlyginimą, išlaidas ir pajamas, o jei norite – leidžiate jai siūlyti išlaidas pagal jūsų banko operacijas arba susiejate paskyrą su partneriu, kad kartu matytumėte pasikartojančias išlaidas ir santaupas. Ši politika paaiškina, kokius asmens duomenis Finansai tvarko, kodėl, kas padeda juos tvarkyti ir kokias teises turite. Jokios reklamos, sekimo ar analitikos.",
   sections: [
     {
       heading: "1. Kas atsakingas",
@@ -144,7 +162,9 @@ const LT: LegalDoc = {
           bullets: [
             "Paskyra: el. pašto adresas ir slaptažodis prisijungimui. Slaptažodį tvarko autentifikacijos paslaugų teikėjas (Supabase Auth), jis saugomas tik kaip negrįžtama maiša (hash).",
             "Profilis ir nustatymai: rodomas vardas, pageidaujama kalba ir valiuta. Tema ir akcento spalva lieka jūsų įrenginyje.",
-            "Jūsų biudžetas: sukurti mėnesiai su atlyginimu ir pastabomis, išlaidos (pavadinimas, suma, kategorija, vieta, data, komentaras, apmokėta ar ne), pajamos, kategorijos, pardavėjai ir pasikartojančių išlaidų šablonai.",
+            "Jūsų biudžetas: sukurti mėnesiai su atlyginimu ir pastabomis, išlaidos (pavadinimas, suma, kategorija, vieta, data, komentaras, apmokėta ar ne), pajamos, kategorijos, pardavėjai ir pasikartojančių išlaidų šablonai su jų prioritetu (privaloma, „nice to have“ ar taupymas), jei jį nustatote.",
+            "Santaupų įrašai (neprivaloma): santaupų rūšis, kur jos laikomos (pvz., bankas ar pensijų fondas), taip pat suma ir pastaba, jei jas nurodote. Sąskaitų numerių ten nerašykite.",
+            "Šeimos ryšys (neprivaloma): kurios paskyros susietos kaip šeima ir nuo kada, taip pat jūsų sukurtas pakvietimo kodas ir jo galiojimo data.",
             "Banko ryšys (neprivaloma, tik prijungus banką): kurį banką prijungėte, sutikimo galiojimo data, sąskaitų pavadinimai, sąskaitos valiuta, užmaskuotas sąskaitos numeris (saugomi tik paskutiniai keturi skaitmenys) ir negrįžtama viso numerio maiša, naudojama tik pervedimams tarp jūsų pačių sąskaitų atpažinti.",
             "Banko operacijos (tik prijungus banką): kiekvienos importuotos operacijos suma, valiuta, kryptis (pajamos ar išlaidos), įskaitymo data ir būsena, kitos šalies pavadinimas, mokėjimo paskirtis, prekybininko kategorijos kodas ir visas operacijos įrašas, kokį atsiuntė bankas.",
             "Banko pranešimai (tik Android, tik jei operacijų šaltiniu pasirinkote „Banko pranešimai“): Swedbank programėlės jūsų telefone paskelbtų pranešimų pavadinimas, tekstas ir laikas. Kitų programėlių pranešimai įrenginyje ignoruojami – niekada nesaugomi ir nesiunčiami.",
@@ -161,7 +181,7 @@ const LT: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "Kad teiktume programėlę, kuria užsiregistravote: saugotume jūsų biudžetą ir rodytume jį jūsų įrenginiuose (sutarties vykdymas, BDAR 6 str. 1 d. b p.).",
+            "Kad teiktume programėlę, kuria užsiregistravote: saugotume jūsų biudžetą ir rodytume jį jūsų įrenginiuose, o susiejus paskyrą su šeima – rodytume kiekvienam iš jūsų 6 skyriuje aprašytus bendrus duomenis (sutarties vykdymas, BDAR 6 str. 1 d. b p.).",
             "Kad importuotume banko operacijas, skaitytume banko pranešimus ir pagal juos siūlytume išlaidas – tik jums prijungus banką ar įjungus pranešimų skaitymą (jūsų sutikimas, 6 str. 1 d. a p.). Sutikimą galite bet kada atšaukti atjungdami banką ar grąžindami kitą šaltinį; tai neturi įtakos ankstesniam tvarkymui.",
             "Kad paslauga būtų saugi ir veiktų, pvz., klaidų žurnalai (teisėtas interesas, 6 str. 1 d. f p.).",
           ],
@@ -192,16 +212,32 @@ const LT: LegalDoc = {
           ],
         },
         {
-          p: "Jūsų duomenų neparduodame ir niekam kitam neteikiame, išskyrus atvejus, kai to reikalauja įstatymai.",
+          p: "Jūsų duomenų neparduodame. Be šių paslaugų teikėjų ir žmonių, su kuriais susiejate paskyrą kaip šeima (6 skyrius), jų niekam neteikiame, išskyrus atvejus, kai to reikalauja įstatymai.",
         },
       ],
     },
     {
-      heading: "6. Kiek laiko saugome",
+      heading: "6. Dalijimasis su šeima",
+      blocks: [
+        {
+          p: "Skiltyje „Šeima“ galite susieti savo paskyrą su partnerio paskyra. Tai įvyksta tik tada, kai vienas iš jūsų sukuria pakvietimo kodą, o kitas jį įveda; kodas galioja 7 dienas ir tinka vieną kartą. Iki tol jūsų duomenų niekas kitas nemato.",
+        },
+        {
+          bullets: [
+            "Žmonės, su kuriais susiejate paskyrą, mato jūsų rodomą vardą, visas aktyvias pasikartojančias išlaidas (pavadinimą, sumą, mėnesio dieną, kategoriją ir prioritetą) ir visus santaupų įrašus (rūšį, vietą, sumą ir pastabą), įskaitant pridėtus vėliau. Jūs matote tuos pačius jų duomenis.",
+            "Jie gali nustatyti jūsų pasikartojančių išlaidų prioritetą, bet nieko kito jūsų duomenyse pakeisti negali.",
+            "Jie nemato jūsų el. pašto adreso, mėnesių, atlyginimo, pajamų, kitų išlaidų ir banko duomenų.",
+            "Atsieti paskyrą galite bet kada skiltyje „Šeima“. Tada abipusis dalijimasis iškart nutrūksta, o jūsų duomenys lieka jūsų paskyroje. To, ką kitas žmogus jau pamatė ar užsirašė, atšaukti negalime.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "7. Kiek laiko saugome",
       blocks: [
         {
           bullets: [
-            "Biudžetą, banko operacijas, pasiūlymus ir taisykles – tol, kol turite paskyrą.",
+            "Biudžetą, santaupų įrašus, banko operacijas, pasiūlymus ir taisykles – tol, kol turite paskyrą.",
             "Banko ryšys nustoja veikti pasibaigus sutikimui (daugiausia 180 dienų, priklauso nuo banko) arba jį atjungus; jau importuotos operacijos lieka jūsų paskyroje, kol jų ar paskyros neištrinate.",
             "Telefone laukiantys pranešimai iš jo ištrinami iškart juos įkėlus.",
             "Ištrynus paskyrą, jos duomenys ištrinami; kopijos duomenų bazės teikėjo atsarginėse kopijose pasibaigia per jų saugojimo laikotarpį.",
@@ -210,7 +246,7 @@ const LT: LegalDoc = {
       ],
     },
     {
-      heading: "7. Jūsų teisės",
+      heading: "8. Jūsų teisės",
       blocks: [
         {
           p: `Galite prašyti susipažinti su savo duomenimis, gauti jų kopiją perkeliamu formatu, juos ištaisyti, ištrinti, apriboti tvarkymą ar nesutikti su tvarkymu teisėto intereso pagrindu, taip pat bet kada atšaukti sutikimą. Paskyrą ir visus jos duomenis galite ištrinti patys: Nustatymai → Paskyra → Ištrinti paskyrą (arba finances.valiunas.dev/delete-account). Kitais klausimais rašykite ${LEGAL_CONTACT}; atsakome per vieną mėnesį. Taip pat galite pateikti skundą Valstybinei duomenų apsaugos inspekcijai (vdai.lrv.lt) arba savo gyvenamosios vietos priežiūros institucijai.`,
@@ -218,19 +254,19 @@ const LT: LegalDoc = {
       ],
     },
     {
-      heading: "8. Saugumas",
+      heading: "9. Saugumas",
       blocks: [
         {
-          p: "Duomenys šifruojami perduodant (HTTPS) ir saugant pas mūsų paslaugų teikėjus. Prieiga prie jūsų duomenų duomenų bazėje apribota tik jūsų paskyra. Telefone jūsų sesija laikoma privačioje programėlės saugykloje.",
+          p: "Duomenys šifruojami perduodant (HTTPS) ir saugant pas mūsų paslaugų teikėjus. Jūsų duomenis pasiekia tik jūsų paskyra, išskyrus 6 skyriuje aprašytus duomenis, kuriuos, kol paskyros susietos, mato ir jūsų šeimos nariai. Telefone jūsų sesija laikoma privačioje programėlės saugykloje.",
         },
       ],
     },
     {
-      heading: "9. Vaikai",
+      heading: "10. Vaikai",
       blocks: [{ p: "Finansai neskirta jaunesniems nei 16 metų asmenims." }],
     },
     {
-      heading: "10. Pakeitimai",
+      heading: "11. Pakeitimai",
       blocks: [
         {
           p: "Iš esmės pakeitę šią politiką atnaujiname datą viršuje, o apie reikšmingus pakeitimus pranešame programėlėje.",

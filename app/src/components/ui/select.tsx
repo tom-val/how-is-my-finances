@@ -19,10 +19,20 @@ interface SelectProps {
   placeholder: string;
   className?: string;
   disabled?: boolean;
+  /** For screen readers, when the selected label alone doesn't say what the select is for. */
+  accessibilityLabel?: string;
 }
 
 /** Input-styled trigger that opens a BottomSheet of options. */
-export function Select({ value, onValueChange, options, placeholder, className, disabled }: SelectProps) {
+export function Select({
+  value,
+  onValueChange,
+  options,
+  placeholder,
+  className,
+  disabled,
+  accessibilityLabel,
+}: SelectProps) {
   const [open, setOpen] = useState(false);
   const selected = options.find((o) => o.value === value);
 
@@ -32,6 +42,7 @@ export function Select({ value, onValueChange, options, placeholder, className, 
         onPress={() => setOpen(true)}
         disabled={disabled}
         accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
         className={cn(
           "h-11 flex-row items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 md:h-9 dark:bg-input/30",
           disabled && "opacity-50",

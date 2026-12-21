@@ -48,6 +48,13 @@ export function RecurringExpenseCard({ recurringExpense }: RecurringExpenseCardP
               <Text className="text-xs text-muted-foreground">
                 {t("recurring.dayOfMonth")} {recurringExpense.dayOfMonth}
               </Text>
+              {recurringExpense.priority && (
+                <View className="rounded bg-secondary px-1 py-0.5">
+                  <Text className="text-[10px] font-medium text-secondary-foreground">
+                    {t(`recurring.priorities.${recurringExpense.priority}`)}
+                  </Text>
+                </View>
+              )}
               {recurringExpense.isManual && (
                 <View className="rounded bg-orange-100 px-1 py-0.5 dark:bg-orange-950">
                   <Text className="text-[10px] font-medium text-orange-700 dark:text-orange-300">

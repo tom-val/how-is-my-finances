@@ -16,6 +16,8 @@ import { useCategories } from "@/features/categories/hooks/useCategories";
 import { CategoryCombobox } from "@/features/expenses/components/CategoryCombobox";
 import { VendorCombobox } from "@/features/expenses/components/VendorCombobox";
 import { useVendors } from "@/features/expenses/hooks/useExpenses";
+import type { ExpensePriority } from "@shared/types/recurringExpense";
+import { PrioritySelect } from "./PrioritySelect";
 
 export function CreateRecurringExpenseDialog() {
   const { t } = useTranslation();
@@ -30,6 +32,7 @@ export function CreateRecurringExpenseDialog() {
   const [vendor, setVendor] = useState("");
   const [comment, setComment] = useState("");
   const [isManual, setIsManual] = useState(false);
+  const [priority, setPriority] = useState<ExpensePriority | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function resetForm() {
@@ -40,6 +43,7 @@ export function CreateRecurringExpenseDialog() {
     setVendor("");
     setComment("");
     setIsManual(false);
+    setPriority(null);
     setError(null);
   }
 
@@ -72,6 +76,7 @@ export function CreateRecurringExpenseDialog() {
         vendor: vendor.trim() || undefined,
         comment: comment.trim() || undefined,
         isManual,
+        priority: priority ?? undefined,
       });
       resetForm();
       setIsOpen(false);
@@ -131,6 +136,10 @@ export function CreateRecurringExpenseDialog() {
             onChange={setCategoryId}
             categories={(categories ?? []).filter((c) => !c.isArchived)}
           />
+        </View>
+        <View className="gap-2">
+          <Label>{t("recurring.priorityOptional")}</Label>
+          <PrioritySelect value={priority} onChange={setPriority} allowUnassigned />
         </View>
         <View className="gap-2">
           <Label>{t("expenses.vendor")}</Label>

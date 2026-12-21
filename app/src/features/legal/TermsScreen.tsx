@@ -11,7 +11,7 @@ const EN: LegalDoc = {
       heading: "1. The service",
       blocks: [
         {
-          p: "Finansai is a personal budgeting tool provided by Tomas Valiūnas, an individual developer based in Lithuania. It helps you record and review your own salary, expenses and incomes. It is free and offered as is; features may change or be withdrawn.",
+          p: "Finansai is a personal budgeting tool provided by Tomas Valiūnas, an individual developer based in Lithuania. It helps you record and review your own salary, expenses and incomes, and, if you link your account with your partner's, to see your recurring expenses and savings together. It is free and offered as is; features may change or be withdrawn.",
         },
       ],
     },
@@ -22,7 +22,8 @@ const EN: LegalDoc = {
           bullets: [
             "You need to be at least 16 and to give a valid email address.",
             "Keep your password secret; you are responsible for activity on your account.",
-            "Use Finansai only for your own finances and only lawfully. Don't try to access other people's data or disrupt the service.",
+            "Use Finansai only for your own finances and only lawfully. Don't try to access other people's data, other than what they share with you by linking as family, or disrupt the service.",
+            "Give a family invite code only to the person you want to share with, and enter one only if you agree to share your data as the privacy policy describes. Either of you can leave the family at any time.",
           ],
         },
       ],
@@ -99,7 +100,7 @@ const LT: LegalDoc = {
       heading: "1. Paslauga",
       blocks: [
         {
-          p: "Finansai – asmeninio biudžeto įrankis, kurį teikia Tomas Valiūnas, Lietuvoje veikiantis individualus kūrėjas. Jis padeda fiksuoti ir peržiūrėti jūsų pačių atlyginimą, išlaidas ir pajamas. Paslauga nemokama ir teikiama tokia, kokia yra; funkcijos gali keistis ar būti panaikintos.",
+          p: "Finansai – asmeninio biudžeto įrankis, kurį teikia Tomas Valiūnas, Lietuvoje veikiantis individualus kūrėjas. Jis padeda fiksuoti ir peržiūrėti jūsų pačių atlyginimą, išlaidas ir pajamas, o susiejus paskyrą su partnerio paskyra – kartu matyti pasikartojančias išlaidas ir santaupas. Paslauga nemokama ir teikiama tokia, kokia yra; funkcijos gali keistis ar būti panaikintos.",
         },
       ],
     },
@@ -110,7 +111,8 @@ const LT: LegalDoc = {
           bullets: [
             "Turite būti ne jaunesni nei 16 metų ir nurodyti galiojantį el. pašto adresą.",
             "Slaptažodį laikykite paslaptyje; už veiksmus jūsų paskyroje atsakote jūs.",
-            "Naudokite Finansai tik savo finansams ir tik teisėtai. Nebandykite pasiekti kitų žmonių duomenų ar trikdyti paslaugos.",
+            "Naudokite Finansai tik savo finansams ir tik teisėtai. Nebandykite pasiekti kitų žmonių duomenų, išskyrus tuos, kuriais jie dalijasi su jumis susieję paskyras kaip šeima, ar trikdyti paslaugos.",
+            "Šeimos pakvietimo kodą duokite tik tam žmogui, su kuriuo norite dalytis duomenimis, o gautą kodą įveskite tik sutikdami dalytis savo duomenimis, kaip aprašyta privatumo politikoje. Kiekvienas iš jūsų gali bet kada atsieti paskyrą.",
           ],
         },
       ],
