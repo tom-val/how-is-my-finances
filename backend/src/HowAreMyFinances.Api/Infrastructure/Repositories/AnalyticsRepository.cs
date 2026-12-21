@@ -16,20 +16,28 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
     }
 
     public async Task<AnalyticsResponse> GetAnalyticsAsync(
-        Guid userId, int startYear, int startMonth, int endYear, int endMonth)
+        Guid userId, int startYear, int startMonth, int endYear, int endMonth,
+        bool excludeRecurring = false)
     {
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync();
 
-        var categoryTotals = await GetCategoryTotalsAsync(connection, userId, startYear, startMonth, endYear, endMonth);
-        var vendorTotals = await GetVendorTotalsAsync(connection, userId, startYear, startMonth, endYear, endMonth);
-        var topExpenses = await GetTopExpensesAsync(connection, userId, startYear, startMonth, endYear, endMonth);
+        var categoryTotals = await GetCategoryTotalsAsync(
+            connection, userId, startYear, startMonth, endYear, endMonth, excludeRecurring);
+        var vendorTotals = await GetVendorTotalsAsync(
+            connection, userId, startYear, startMonth, endYear, endMonth, excludeRecurring);
+        var topExpenses = await GetTopExpensesAsync(
+            connection, userId, startYear, startMonth, endYear, endMonth, excludeRecurring);
 
-        return new AnalyticsResponse(categoryTotals, vendorTotals, topExpenses);
+        var monthlyTotals = await GetMonthlyTotalsAsync(
+            connection, userId, startYear, startMonth, endYear, endMonth, excludeRecurring);
+
+        return new AnalyticsResponse(categoryTotals, vendorTotals, topExpenses, monthlyTotals);
     }
 
     private static async Task<IReadOnlyList<CategoryTotal>> GetCategoryTotalsAsync(
-        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth)
+        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth,
+        bool excludeRecurring)
     {
         await using var command = new NpgsqlCommand(
             """
@@ -40,6 +48,7 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
             WHERE e.user_id = @userId
               AND (m.year > @startYear OR (m.year = @startYear AND m.month >= @startMonth))
               AND (m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))
+              AND (NOT @excludeRecurring OR NOT e.is_recurring_instance)
             GROUP BY c.id, c.name
             ORDER BY total DESC
             """,
@@ -50,6 +59,7 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
         command.Parameters.AddWithValue("startMonth", startMonth);
         command.Parameters.AddWithValue("endYear", endYear);
         command.Parameters.AddWithValue("endMonth", endMonth);
+        command.Parameters.AddWithValue("excludeRecurring", excludeRecurring);
 
         await using var reader = await command.ExecuteReaderAsync();
         var results = new List<CategoryTotal>();
@@ -66,7 +76,8 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
     }
 
     private static async Task<IReadOnlyList<VendorTotal>> GetVendorTotalsAsync(
-        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth)
+        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth,
+        bool excludeRecurring)
     {
         await using var command = new NpgsqlCommand(
             """
@@ -77,6 +88,7 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
               AND e.vendor IS NOT NULL AND e.vendor != ''
               AND (m.year > @startYear OR (m.year = @startYear AND m.month >= @startMonth))
               AND (m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))
+              AND (NOT @excludeRecurring OR NOT e.is_recurring_instance)
             GROUP BY e.vendor
             ORDER BY total DESC
             LIMIT 20
@@ -88,6 +100,7 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
         command.Parameters.AddWithValue("startMonth", startMonth);
         command.Parameters.AddWithValue("endYear", endYear);
         command.Parameters.AddWithValue("endMonth", endMonth);
+        command.Parameters.AddWithValue("excludeRecurring", excludeRecurring);
 
         await using var reader = await command.ExecuteReaderAsync();
         var results = new List<VendorTotal>();
@@ -104,7 +117,8 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
     }
 
     private static async Task<IReadOnlyList<ExpenseSummary>> GetTopExpensesAsync(
-        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth)
+        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth,
+        bool excludeRecurring)
     {
         await using var command = new NpgsqlCommand(
             """
@@ -115,6 +129,7 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
             WHERE e.user_id = @userId
               AND (m.year > @startYear OR (m.year = @startYear AND m.month >= @startMonth))
               AND (m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))
+              AND (NOT @excludeRecurring OR NOT e.is_recurring_instance)
             ORDER BY e.amount DESC
             LIMIT 20
             """,
@@ -125,13 +140,55 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
         command.Parameters.AddWithValue("startMonth", startMonth);
         command.Parameters.AddWithValue("endYear", endYear);
         command.Parameters.AddWithValue("endMonth", endMonth);
+        command.Parameters.AddWithValue("excludeRecurring", excludeRecurring);
 
         return await ReadExpenseSummariesAsync(command);
     }
 
+    private static async Task<IReadOnlyList<MonthlyTotal>> GetMonthlyTotalsAsync(
+        NpgsqlConnection connection, Guid userId, int startYear, int startMonth, int endYear, int endMonth,
+        bool excludeRecurring)
+    {
+        // The recurring filter belongs in the join, so a month left without expenses still shows as 0.
+        await using var command = new NpgsqlCommand(
+            """
+            SELECT m.year, m.month, COALESCE(SUM(e.amount), 0) AS total
+            FROM public.months m
+            LEFT JOIN public.expenses e ON e.month_id = m.id
+              AND e.user_id = @userId
+              AND (NOT @excludeRecurring OR NOT e.is_recurring_instance)
+            WHERE m.user_id = @userId
+              AND (m.year > @startYear OR (m.year = @startYear AND m.month >= @startMonth))
+              AND (m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))
+            GROUP BY m.year, m.month
+            ORDER BY m.year, m.month
+            """,
+            connection);
+
+        command.Parameters.AddWithValue("userId", userId);
+        command.Parameters.AddWithValue("startYear", startYear);
+        command.Parameters.AddWithValue("startMonth", startMonth);
+        command.Parameters.AddWithValue("endYear", endYear);
+        command.Parameters.AddWithValue("endMonth", endMonth);
+        command.Parameters.AddWithValue("excludeRecurring", excludeRecurring);
+
+        await using var reader = await command.ExecuteReaderAsync();
+        var results = new List<MonthlyTotal>();
+
+        while (await reader.ReadAsync())
+        {
+            results.Add(new MonthlyTotal(
+                Year: reader.GetInt32(0),
+                Month: reader.GetInt32(1),
+                Total: reader.GetDecimal(2)));
+        }
+
+        return results;
+    }
+
     public async Task<IReadOnlyList<ExpenseSummary>> GetFilteredExpensesAsync(
         Guid userId, int startYear, int startMonth, int endYear, int endMonth,
-        Guid? categoryId = null, string? vendor = null)
+        Guid? categoryId = null, string? vendor = null, bool excludeRecurring = false)
     {
         await using var connection = new NpgsqlConnection(_connectionString);
         await connection.OpenAsync();
@@ -140,7 +197,8 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
         {
             "e.user_id = @userId",
             "(m.year > @startYear OR (m.year = @startYear AND m.month >= @startMonth))",
-            "(m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))"
+            "(m.year < @endYear OR (m.year = @endYear AND m.month <= @endMonth))",
+            "(NOT @excludeRecurring OR NOT e.is_recurring_instance)"
         };
         var parameters = new List<NpgsqlParameter>
         {
@@ -148,7 +206,8 @@ public sealed class AnalyticsRepository : IAnalyticsRepository
             new("startYear", startYear),
             new("startMonth", startMonth),
             new("endYear", endYear),
-            new("endMonth", endMonth)
+            new("endMonth", endMonth),
+            new("excludeRecurring", excludeRecurring)
         };
 
         if (categoryId.HasValue)

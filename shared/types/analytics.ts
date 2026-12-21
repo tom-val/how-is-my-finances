@@ -2,6 +2,14 @@ export interface AnalyticsResponse {
   categoryTotals: CategoryTotal[];
   vendorTotals: VendorTotal[];
   topExpenses: ExpenseSummary[];
+  /** One entry per month the user has in the period, oldest first; 0 when nothing matches. */
+  monthlyTotals: MonthlyTotal[];
+}
+
+export interface MonthlyTotal {
+  year: number;
+  month: number;
+  total: number;
 }
 
 export interface ExpenseSummary {

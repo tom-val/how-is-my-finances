@@ -34,7 +34,8 @@ public class AnalyticsFunctionsTests
         var response = new AnalyticsResponse(
             CategoryTotals: [new CategoryTotal(Guid.NewGuid(), "Food", 500m)],
             VendorTotals: [new VendorTotal("Lidl", 300m, 5)],
-            TopExpenses: [new ExpenseSummary(Guid.NewGuid(), "Groceries", 50m, "Lidl", "Food", new DateOnly(2026, 1, 15))]);
+            TopExpenses: [new ExpenseSummary(Guid.NewGuid(), "Groceries", 50m, "Lidl", "Food", new DateOnly(2026, 1, 15))],
+            MonthlyTotals: [new MonthlyTotal(2026, 1, 500m), new MonthlyTotal(2026, 2, 0m)]);
 
         _analyticsRepository.GetAnalyticsAsync(_userId, 2026, 1, 2026, 3).Returns(response);
 
@@ -47,6 +48,7 @@ public class AnalyticsFunctionsTests
         Assert.Single(okResult.Value.VendorTotals);
         Assert.Equal("Food", okResult.Value.CategoryTotals[0].CategoryName);
         Assert.Equal(500m, okResult.Value.CategoryTotals[0].Total);
+        Assert.Equal([new MonthlyTotal(2026, 1, 500m), new MonthlyTotal(2026, 2, 0m)], okResult.Value.MonthlyTotals);
     }
 
     [Fact]
@@ -56,7 +58,8 @@ public class AnalyticsFunctionsTests
         var response = new AnalyticsResponse(
             CategoryTotals: [],
             VendorTotals: [],
-            TopExpenses: []);
+            TopExpenses: [],
+            MonthlyTotals: []);
 
         _analyticsRepository.GetAnalyticsAsync(_userId, 2026, 1, 2026, 3).Returns(response);
 
@@ -110,5 +113,58 @@ public class AnalyticsFunctionsTests
 
         // Assert
         Assert.Equal(400, GetStatusCode(result));
+    }
+
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("&excludeRecurring=false", false)]
+    [InlineData("&excludeRecurring=true", true)]
+    [InlineData("&excludeRecurring=True", true)]
+    public async Task Get_PassesExcludeRecurringToRepository(string parameter, bool expected)
+    {
+        // Act
+        await AnalyticsFunctions.Get(
+            CreateContext($"?startYear=2026&startMonth=1&endYear=2026&endMonth=3{parameter}"), _analyticsRepository);
+
+        // Assert
+        await _analyticsRepository.Received(1).GetAnalyticsAsync(_userId, 2026, 1, 2026, 3, expected);
+    }
+
+    [Theory]
+    [InlineData("", false)]
+    [InlineData("&excludeRecurring=false", false)]
+    [InlineData("&excludeRecurring=true", true)]
+    public async Task GetExpenses_PassesFiltersToRepository(string parameter, bool expected)
+    {
+        // Arrange
+        var categoryId = Guid.NewGuid();
+
+        // Act
+        await AnalyticsFunctions.GetExpenses(
+            CreateContext(
+                $"?startYear=2026&startMonth=1&endYear=2026&endMonth=3&categoryId={categoryId}&vendor=Lidl{parameter}"),
+            _analyticsRepository);
+
+        // Assert
+        await _analyticsRepository.Received(1).GetFilteredExpensesAsync(
+            _userId, 2026, 1, 2026, 3, categoryId, "Lidl", expected);
+    }
+
+    [Theory]
+    [InlineData("yes")]
+    [InlineData("1")]
+    [InlineData("")]
+    public async Task InvalidExcludeRecurring_Returns400(string value)
+    {
+        // Arrange
+        var query = $"?startYear=2026&startMonth=1&endYear=2026&endMonth=3&excludeRecurring={value}";
+
+        // Act
+        var analytics = await AnalyticsFunctions.Get(CreateContext(query), _analyticsRepository);
+        var expenses = await AnalyticsFunctions.GetExpenses(CreateContext(query), _analyticsRepository);
+
+        // Assert
+        Assert.Equal(400, GetStatusCode(analytics));
+        Assert.Equal(400, GetStatusCode(expenses));
     }
 }

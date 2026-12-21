@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, type SelectOption } from "@/components/ui/select";
 
-type PresetKey = "lastMonth" | "last3" | "last6" | "thisYear" | "allTime" | "custom";
+type PresetKey = "lastMonth" | "last3" | "last6" | "thisYear" | "lastYear" | "allTime" | "custom";
 
 interface TimePeriodSelectorProps {
   startYear: number;
@@ -39,7 +39,8 @@ export function TimePeriodSelector({
   const currentYear = new Date().getFullYear();
 
   const yearOptions: SelectOption[] = [];
-  for (let y = earliestYear; y <= currentYear; y++) {
+  // Last year is always offered: the "last year" preset can precede the user's first month.
+  for (let y = Math.min(earliestYear, currentYear - 1); y <= currentYear; y++) {
     yearOptions.push({ value: String(y), label: String(y) });
   }
 
@@ -53,6 +54,7 @@ export function TimePeriodSelector({
     { key: "last3", label: t("insights.last3Months") },
     { key: "last6", label: t("insights.last6Months") },
     { key: "thisYear", label: t("insights.thisYear") },
+    { key: "lastYear", label: t("insights.lastYear") },
     { key: "allTime", label: t("insights.allTime") },
     { key: "custom", label: t("insights.customRange") },
   ];
