@@ -3,7 +3,8 @@ namespace HowAreMyFinances.Api.Models;
 public sealed record AnalyticsResponse(
     IReadOnlyList<CategoryTotal> CategoryTotals,
     IReadOnlyList<VendorTotal> VendorTotals,
-    IReadOnlyList<ExpenseSummary> TopExpenses
+    IReadOnlyList<ExpenseSummary> TopExpenses,
+    IReadOnlyList<MonthlyTotal> MonthlyTotals
 );
 
 public sealed record ExpenseSummary(
@@ -27,7 +28,14 @@ public sealed record VendorTotal(
     int Count
 );
 
-public sealed record AnalyticsQuery(int StartYear, int StartMonth, int EndYear, int EndMonth)
+public sealed record MonthlyTotal(
+    int Year,
+    int Month,
+    decimal Total
+);
+
+public sealed record AnalyticsQuery(
+    int StartYear, int StartMonth, int EndYear, int EndMonth, bool ExcludeRecurring = false)
 {
     public static (AnalyticsQuery? Query, string? Error) TryParse(HttpContext context)
     {
@@ -56,6 +64,14 @@ public sealed record AnalyticsQuery(int StartYear, int StartMonth, int EndYear, 
             return (null, "Start date must not be after end date");
         }
 
-        return (new AnalyticsQuery(startYear, startMonth, endYear, endMonth), null);
+        // Optional: older app builds don't send it and expect every expense.
+        var excludeRecurring = false;
+        if (query.TryGetValue("excludeRecurring", out var excludeRecurringValue) &&
+            !bool.TryParse(excludeRecurringValue, out excludeRecurring))
+        {
+            return (null, "excludeRecurring must be true or false");
+        }
+
+        return (new AnalyticsQuery(startYear, startMonth, endYear, endMonth, excludeRecurring), null);
     }
 }

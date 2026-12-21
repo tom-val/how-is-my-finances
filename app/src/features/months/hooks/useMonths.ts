@@ -23,6 +23,7 @@ export function useCreateMonth() {
     mutationFn: (request: CreateMonthRequest) => createMonth(request),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["months"] });
+      queryClient.invalidateQueries({ queryKey: ["analytics"] });
     },
   });
 }
@@ -45,6 +46,7 @@ export function useDeleteMonth() {
     mutationFn: (id: string) => deleteMonth(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["months"] });
+      queryClient.invalidateQueries({ queryKey: ["analytics"] });
     },
   });
 }

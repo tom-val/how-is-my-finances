@@ -16,7 +16,8 @@ public static class AnalyticsFunctions
 
         var userId = context.GetUserId();
         var analytics = await analyticsRepository.GetAnalyticsAsync(
-            userId, query.StartYear, query.StartMonth, query.EndYear, query.EndMonth);
+            userId, query.StartYear, query.StartMonth, query.EndYear, query.EndMonth,
+            query.ExcludeRecurring);
 
         return Results.Ok(analytics);
     }
@@ -35,7 +36,7 @@ public static class AnalyticsFunctions
         var userId = context.GetUserId();
         var expenses = await analyticsRepository.GetFilteredExpensesAsync(
             userId, query.StartYear, query.StartMonth, query.EndYear, query.EndMonth,
-            categoryId, vendor);
+            categoryId, vendor, query.ExcludeRecurring);
 
         return Results.Ok(expenses);
     }

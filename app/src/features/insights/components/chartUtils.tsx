@@ -62,6 +62,12 @@ export function ChartEmpty() {
   return <Text className="py-8 text-center text-sm text-muted-foreground">{t("insights.noData")}</Text>;
 }
 
+/** `value` as a percentage of `total`: "12.5%", or "<0.1%" when it would round down to nothing. */
+export function formatShare(value: number, total: number): string {
+  const percent = total > 0 ? (value / total) * 100 : 0;
+  return percent > 0 && percent < 0.1 ? "<0.1%" : `${percent.toFixed(1)}%`;
+}
+
 /** `12.5` → "12.50 EUR", as the PWA's tooltips format amounts. */
 export function formatMoney(value: number, currency: string): string {
   return `${value.toFixed(2)} ${currency}`;

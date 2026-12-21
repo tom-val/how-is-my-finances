@@ -18,6 +18,7 @@ interface DrillDownSheetProps {
   startMonth: number;
   endYear: number;
   endMonth: number;
+  excludeRecurring: boolean;
   currency: string;
 }
 
@@ -28,6 +29,7 @@ export function DrillDownSheet({
   startMonth,
   endYear,
   endMonth,
+  excludeRecurring,
   currency,
 }: DrillDownSheetProps) {
   const { t } = useTranslation();
@@ -38,6 +40,7 @@ export function DrillDownSheet({
     startMonth,
     endYear,
     endMonth,
+    excludeRecurring,
     filter?.type === "category" ? filter.id : undefined,
     filter?.type === "vendor" ? filter.name : undefined,
   );
