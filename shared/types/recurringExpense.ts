@@ -1,3 +1,6 @@
+/** How necessary a recurring expense is; used by the family overview. */
+export type ExpensePriority = "essential" | "nice_to_have" | "savings";
+
 export interface RecurringExpense {
   id: string;
   categoryId: string;
@@ -8,6 +11,8 @@ export interface RecurringExpense {
   dayOfMonth: number;
   isActive: boolean;
   isManual: boolean;
+  /** Null until classified. */
+  priority: ExpensePriority | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -25,6 +30,7 @@ export interface CreateRecurringExpenseRequest {
   comment?: string;
   dayOfMonth: number;
   isManual?: boolean;
+  priority?: ExpensePriority;
 }
 
 export interface UpdateRecurringExpenseRequest {
@@ -36,4 +42,5 @@ export interface UpdateRecurringExpenseRequest {
   dayOfMonth?: number;
   isActive?: boolean;
   isManual?: boolean;
+  priority?: ExpensePriority;
 }
