@@ -2,7 +2,7 @@
 
 Two partners each keep their own budget. They want one place that shows what the family needs every month for loans and subscriptions, and where its savings are, without merging the budgets.
 
-## Status: Draft
+## Status: Implemented, not deployed. Checked on web with two linked local accounts; not yet on iOS or Android devices
 
 ## Part A — Family
 

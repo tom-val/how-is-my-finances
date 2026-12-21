@@ -101,6 +101,7 @@ Progress tracker for feature development. Each phase has a detailed plan in `doc
 | 8 | [Notifications](docs/phases/phase-7-notifications.md) | Not Started | Spending threshold alerts |
 | 9 | [Receipt OCR](docs/phases/phase-8-receipt-ocr.md) | Not Started | Premium: scan receipts, auto-extract expenses |
 | 10 | [Bank Integration](docs/phases/phase-9-bank-integration.md) | In Progress | Enable Banking (PSD2) + Android notification source → reviewable suggestions inbox with AI categorisation |
+| 11 | [Family & Insights improvements](docs/phases/phase-11-family.md) | In Progress | Family overview of two linked partners (recurring expenses by priority, savings), all categories and exclude-recurring in Insights |
 
 ### What's Already Done
 - Infrastructure: Terraform (API Gateway, Lambda, S3, CloudFront, Supabase)
