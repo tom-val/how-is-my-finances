@@ -9,23 +9,16 @@ Everything here lives in the Family section and follows its rules (see [phase 11
 All three parts ship together. The web gets them with the deploy. The phone apps need **new native builds**: the document picker is a native module, so the app version went from 1.1.0 to 1.2.0 and OTA updates no longer reach 1.1.0 builds.
 
 ## Decisions
-1. **Savings totals**: pension and children's funds are kept apart, each with its own total. The combined figure is in small print.
+1. **Savings totals**: every savings type is kept apart, with its own total. The combined figure is in small print.
 2. **Children's funds**: one savings type, with the child's name in the note.
 3. **Insurance visibility**: the partner sees every policy, and can open and download every document. There is no hide switch.
 
 ## Part A — Savings
 
 - **New types**: `deposit` (Term deposit / Indėlis) and `child_fund` (Children's fund / Vaikų fondas). The second and third pension pillars already exist.
-- **Groups**, derived from the type, so there is no new column:
-
-| Group | Types |
-|---|---|
-| Available savings / Laisvos santaupos | `bank_account`, `deposit`, `investment`, `cash`, `other` |
-| Pension funds / Pensijų fondai | `pension_second_pillar`, `pension_third_pillar` |
-| Children's funds / Vaikų fondai | `child_fund` |
-
-- Each group has its own heading and total. Empty groups are not shown. The "entries without an amount are not included" hint stays with the groups it applies to.
-- Existing entries need no migration: pensions move to their group by themselves. Someone who recorded a deposit as "Bank account" or "Other" changes its type by hand.
+- **Groups**: one per type, in this order: bank accounts, deposits, investments, cash, other, second pillar, third pillar, children's funds. (The first version put everything except pension and children's funds in one group.)
+- Each group has its own heading and total. Groups with no entries, or with a total of 0, are not shown. When entries are left out that way (usually because they have no amount), a small button reveals them, so their owner can still edit them. The "entries without an amount are not included" hint stays with the groups it applies to.
+- Existing entries need no migration: every entry goes to its type's group by itself. Someone who recorded a deposit as "Bank account" or "Other" changes its type by hand.
 
 ### Changes
 - Migration: replace the `kind` CHECK on `savings_entries` with one that includes the two new values.
@@ -117,7 +110,7 @@ In en and lt, with `LEGAL_LAST_UPDATED` bumped:
 - Attaching, opening and downloading a PDF on real iOS and Android devices.
 
 ## Definition of done
-- **A**: pensions and children's funds have their own groups and totals; a deposit can be added; existing entries are intact.
+- **A**: every savings type has its own group and total; a deposit can be added; existing entries are intact.
 - **B**: with two linked accounts, each sees the other's policies and cannot edit them; expiry labels are right on the boundary days.
 - **C**: one partner attaches a PDF and the other opens it on web, iOS and Android; an unlinked account gets 404; deleting a policy or an account leaves no files in the bucket.
 - Backend tests cover validation, ownership and family access. Lint and typecheck pass.

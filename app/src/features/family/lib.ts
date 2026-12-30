@@ -47,26 +47,30 @@ export function groupByPriority(
   });
 }
 
-export type SavingsGroupKey = "savings" | "pension" | "children";
-
-/** Pension and children's funds are kept apart: that money is not there to be spent. */
-export const SAVINGS_GROUPS: { key: SavingsGroupKey; kinds: SavingsKind[] }[] = [
-  { key: "savings", kinds: ["bank_account", "deposit", "investment", "cash", "other"] },
-  { key: "pension", kinds: ["pension_second_pillar", "pension_third_pillar"] },
-  { key: "children", kinds: ["child_fund"] },
+/** Every kind, in the order the groups and the form's options are shown. */
+export const SAVINGS_KINDS: SavingsKind[] = [
+  "bank_account",
+  "deposit",
+  "investment",
+  "cash",
+  "other",
+  "pension_second_pillar",
+  "pension_third_pillar",
+  "child_fund",
 ];
 
 export interface SavingsGroup {
-  key: SavingsGroupKey;
+  kind: SavingsKind;
+  /** Entries without an amount count as zero. */
   total: number;
   entries: SavingsEntry[];
 }
 
-/** Only the groups that have entries. */
+/** One group per kind that has entries, so that money of different sorts is never added up unnoticed. */
 export function groupSavings(savings: SavingsEntry[]): SavingsGroup[] {
-  return SAVINGS_GROUPS.map(({ key, kinds }) => {
-    const entries = savings.filter((entry) => kinds.includes(entry.kind));
-    return { key, total: sumAmounts(entries), entries };
+  return SAVINGS_KINDS.map((kind) => {
+    const entries = savings.filter((entry) => entry.kind === kind);
+    return { kind, total: sumAmounts(entries), entries };
   }).filter((group) => group.entries.length > 0);
 }
 

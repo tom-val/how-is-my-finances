@@ -33,7 +33,7 @@ function SavingsRow({ entry, owner, isMine, currency, onEdit }: SavingsRowProps)
           {entry.institution}
         </Text>
         <Text className="text-xs text-muted-foreground">
-          {t(`family.kinds.${entry.kind}`)} · {owner}
+          {owner}
         </Text>
         {entry.note ? <Text className="text-xs text-muted-foreground">{entry.note}</Text> : null}
       </View>
@@ -95,13 +95,16 @@ interface SavingsCardProps {
   currency: string;
 }
 
-/** Where the family keeps its savings, with a total per group. Everyone sees every entry; only its owner can change it. */
+/** Where the family keeps its savings, grouped by kind with a total for each. Everyone sees every entry; only its owner can change it. */
 export function SavingsCard({ overview, currency }: SavingsCardProps) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<SavingsEntry | "new" | null>(null);
   const { members, savings } = overview;
   const membersById = new Map(members.map((m) => [m.userId, m]));
+  const [showZero, setShowZero] = useState(false);
   const groups = groupSavings(savings);
+  const zeroCount = groups.filter((group) => group.total === 0).length;
+  const shownGroups = showZero ? groups : groups.filter((group) => group.total !== 0);
 
   return (
     <FamilyCard
@@ -117,14 +120,18 @@ export function SavingsCard({ overview, currency }: SavingsCardProps) {
         <Text className="text-sm text-muted-foreground">{t("family.noSavings")}</Text>
       ) : (
         <>
-          {groups.map((group) => (
-            <View key={group.key}>
+          {shownGroups.map((group) => (
+            <View key={group.kind}>
               <View className="gap-1 pb-3">
-                <Text role="heading" className="text-sm text-muted-foreground">
-                  {t(`family.savingsGroups.${group.key}`)}
-                </Text>
-                <Text className="text-xl font-bold">{formatMoney(group.total, currency)}</Text>
-                {group.entries.some((entry) => entry.amount === null) && (
+                <View className="flex-row items-baseline justify-between gap-3">
+                  <Text role="heading" className="min-w-0 flex-1 font-semibold">
+                    {t(`family.savingsGroups.${group.kind}`)}
+                  </Text>
+                  {group.total !== 0 && (
+                    <Text className="text-lg font-bold">{formatMoney(group.total, currency)}</Text>
+                  )}
+                </View>
+                {group.total !== 0 && group.entries.some((entry) => entry.amount === null) && (
                   <Text className="text-xs text-muted-foreground">{t("family.savingsTotalHint")}</Text>
                 )}
               </View>
@@ -143,10 +150,18 @@ export function SavingsCard({ overview, currency }: SavingsCardProps) {
               })}
             </View>
           ))}
-          {groups.length > 1 && (
+          {groups.length - zeroCount > 1 && (
             <Text className="text-xs text-muted-foreground">
               {t("family.savingsAllGroups", { amount: formatMoney(sumAmounts(savings), currency) })}
             </Text>
+          )}
+          {/* Zero totals are left out, but their entries must stay reachable for editing. */}
+          {zeroCount > 0 && (
+            <Button size="sm" variant="ghost" className="self-start" onPress={() => setShowZero(!showZero)}>
+              <Text>
+                {showZero ? t("family.hideZeroSavings") : t("family.showZeroSavings", { number: zeroCount })}
+              </Text>
+            </Button>
           )}
         </>
       )}

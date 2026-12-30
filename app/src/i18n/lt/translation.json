@@ -453,11 +453,18 @@
       "child_fund": "Vaikų fondas"
     },
     "savingsGroups": {
-      "savings": "Laisvos santaupos",
-      "pension": "Pensijų fondai",
-      "children": "Vaikų fondai"
+      "bank_account": "Banko sąskaitos",
+      "deposit": "Indėliai",
+      "investment": "Investicijos",
+      "cash": "Grynieji pinigai",
+      "other": "Kita",
+      "pension_second_pillar": "II pakopos pensija",
+      "pension_third_pillar": "III pakopos pensija",
+      "child_fund": "Vaikų fondai"
     },
     "savingsAllGroups": "Iš viso kartu: {{amount}}",
+    "showZeroSavings": "Rodyti rūšis be sumos ({{number}})",
+    "hideZeroSavings": "Slėpti rūšis be sumos",
     "institution": "Kur laikoma",
     "institutionPlaceholder": "pvz., Swedbank",
     "institutionRequired": "Nurodykite, kur laikomos santaupos",

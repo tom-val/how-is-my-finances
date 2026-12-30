@@ -441,11 +441,18 @@
       "child_fund": "Children's fund"
     },
     "savingsGroups": {
-      "savings": "Available savings",
-      "pension": "Pension funds",
-      "children": "Children's funds"
+      "bank_account": "Bank accounts",
+      "deposit": "Term deposits",
+      "investment": "Investments",
+      "cash": "Cash",
+      "other": "Other",
+      "pension_second_pillar": "Second-pillar pension",
+      "pension_third_pillar": "Third-pillar pension",
+      "child_fund": "Children's funds"
     },
     "savingsAllGroups": "All together: {{amount}}",
+    "showZeroSavings": "Show types with no amount ({{number}})",
+    "hideZeroSavings": "Hide types with no amount",
     "institution": "Where it is kept",
     "institutionPlaceholder": "e.g. Swedbank",
     "institutionRequired": "Enter where the savings are kept",
