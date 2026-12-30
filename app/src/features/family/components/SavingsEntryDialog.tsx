@@ -11,9 +11,7 @@ import { MoneyInput } from "@/components/shared/MoneyInput";
 import { parseDecimalInput } from "@/lib/format";
 import type { SavingsEntry, SavingsKind } from "@shared/types/family";
 import { useSaveSavingsEntry } from "../hooks/useFamily";
-import { SAVINGS_GROUPS } from "../lib";
-
-const KINDS = SAVINGS_GROUPS.flatMap((group) => group.kinds);
+import { SAVINGS_KINDS } from "../lib";
 
 // The API's limits.
 const MAX_INSTITUTION_LENGTH = 100;
@@ -79,7 +77,7 @@ export function SavingsEntryDialog({ entry, onClose }: SavingsEntryDialogProps) 
         <Select
           value={kind}
           onValueChange={(value) => setKind(value as SavingsKind)}
-          options={KINDS.map((value) => ({ value, label: t(`family.kinds.${value}`) }))}
+          options={SAVINGS_KINDS.map((value) => ({ value, label: t(`family.kinds.${value}`) }))}
           placeholder={t("family.kind")}
         />
       </View>
