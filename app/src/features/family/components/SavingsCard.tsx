@@ -9,7 +9,7 @@ import { Text } from "@/components/ui/text";
 import { formatMoney } from "@/features/insights/components/chartUtils";
 import type { FamilyOverview, SavingsEntry } from "@shared/types/family";
 import { useDeleteSavingsEntry } from "../hooks/useFamily";
-import { memberName, sumAmounts } from "../lib";
+import { groupSavings, memberName, sumAmounts } from "../lib";
 import { FamilyCard } from "./FamilyCard";
 import { SavingsEntryDialog } from "./SavingsEntryDialog";
 
@@ -95,13 +95,13 @@ interface SavingsCardProps {
   currency: string;
 }
 
-/** Where the family keeps its savings. Everyone sees every entry; only its owner can change it. */
+/** Where the family keeps its savings, with a total per group. Everyone sees every entry; only its owner can change it. */
 export function SavingsCard({ overview, currency }: SavingsCardProps) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<SavingsEntry | "new" | null>(null);
   const { members, savings } = overview;
   const membersById = new Map(members.map((m) => [m.userId, m]));
-  const hasUnknownAmounts = savings.some((entry) => entry.amount === null);
+  const groups = groupSavings(savings);
 
   return (
     <FamilyCard
@@ -117,27 +117,37 @@ export function SavingsCard({ overview, currency }: SavingsCardProps) {
         <Text className="text-sm text-muted-foreground">{t("family.noSavings")}</Text>
       ) : (
         <>
-          <View className="gap-1">
-            <Text className="text-xl font-bold">{formatMoney(sumAmounts(savings), currency)}</Text>
-            {hasUnknownAmounts && (
-              <Text className="text-xs text-muted-foreground">{t("family.savingsTotalHint")}</Text>
-            )}
-          </View>
-          <View>
-            {savings.map((entry) => {
-              const member = membersById.get(entry.userId);
-              return (
-                <SavingsRow
-                  key={entry.id}
-                  entry={entry}
-                  owner={member ? memberName(member, t) : t("family.partner")}
-                  isMine={member?.isMe ?? false}
-                  currency={currency}
-                  onEdit={() => setEditing(entry)}
-                />
-              );
-            })}
-          </View>
+          {groups.map((group) => (
+            <View key={group.key}>
+              <View className="gap-1 pb-3">
+                <Text role="heading" className="text-sm text-muted-foreground">
+                  {t(`family.savingsGroups.${group.key}`)}
+                </Text>
+                <Text className="text-xl font-bold">{formatMoney(group.total, currency)}</Text>
+                {group.entries.some((entry) => entry.amount === null) && (
+                  <Text className="text-xs text-muted-foreground">{t("family.savingsTotalHint")}</Text>
+                )}
+              </View>
+              {group.entries.map((entry) => {
+                const member = membersById.get(entry.userId);
+                return (
+                  <SavingsRow
+                    key={entry.id}
+                    entry={entry}
+                    owner={member ? memberName(member, t) : t("family.partner")}
+                    isMine={member?.isMe ?? false}
+                    currency={currency}
+                    onEdit={() => setEditing(entry)}
+                  />
+                );
+              })}
+            </View>
+          ))}
+          {groups.length > 1 && (
+            <Text className="text-xs text-muted-foreground">
+              {t("family.savingsAllGroups", { amount: formatMoney(sumAmounts(savings), currency) })}
+            </Text>
+          )}
         </>
       )}
       {editing && (

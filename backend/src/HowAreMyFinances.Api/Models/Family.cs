@@ -36,7 +36,8 @@ public sealed record FamilyOverview(
     IReadOnlyList<FamilyMember> Members,
     IReadOnlyList<FamilyRecurringExpense> RecurringExpenses,
     IReadOnlyList<FamilyRecurringExpense> HiddenRecurringExpenses,
-    IReadOnlyList<SavingsEntry> Savings
+    IReadOnlyList<SavingsEntry> Savings,
+    IReadOnlyList<InsurancePolicy> Insurance
 );
 
 public sealed record FamilyInvite(string Code, DateTime ExpiresAt);

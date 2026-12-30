@@ -9,14 +9,15 @@ public static class AccountFunctions
 {
     /// <summary>
     /// DELETE /v1/account — permanently deletes the caller's account: revokes bank consents upstream
-    /// (best effort), deletes all their data, then the sign-in user. Safe to retry: a second call after
-    /// a partial failure finds no data and removes whatever is left.
+    /// (best effort), deletes their stored files, then all their data, then the sign-in user. Safe to
+    /// retry: a second call after a partial failure removes whatever is left.
     /// </summary>
     public static async Task<IResult> Delete(
         HttpContext context,
         IOptions<EnableBankingSettings> enableBankingSettings,
         IEnableBankingClient enableBankingClient,
         IBankConnectionRepository connectionRepository,
+        IDocumentStorage documentStorage,
         IAccountRepository accountRepository,
         IAuthAdminClient authAdminClient,
         ILoggerFactory loggerFactory)
@@ -36,6 +37,11 @@ public static class AccountFunctions
                         connection.Id, revoked.Error);
             }
         }
+
+        var filesDeleted = await documentStorage.DeleteAllAsync(userId);
+        if (!filesDeleted.IsSuccess)
+            return Results.Json(new { error = "Your files could not be deleted, so the account was kept. Please try again." },
+                statusCode: StatusCodes.Status502BadGateway);
 
         await accountRepository.DeleteAllDataAsync(userId);
 

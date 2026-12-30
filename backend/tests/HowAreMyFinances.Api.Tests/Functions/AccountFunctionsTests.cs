@@ -14,9 +14,15 @@ public class AccountFunctionsTests
 {
     private readonly IEnableBankingClient _client = Substitute.For<IEnableBankingClient>();
     private readonly IBankConnectionRepository _connectionRepository = Substitute.For<IBankConnectionRepository>();
+    private readonly IDocumentStorage _documentStorage = Substitute.For<IDocumentStorage>();
     private readonly IAccountRepository _accountRepository = Substitute.For<IAccountRepository>();
     private readonly IAuthAdminClient _authAdmin = Substitute.For<IAuthAdminClient>();
     private readonly Guid _userId = Guid.NewGuid();
+
+    public AccountFunctionsTests()
+    {
+        _documentStorage.DeleteAllAsync(_userId).Returns(Result<bool>.Success(true));
+    }
 
     private HttpContext CreateContext()
     {
@@ -32,7 +38,7 @@ public class AccountFunctionsTests
 
     private Task<IResult> Delete(bool bankConfigured = true) =>
         AccountFunctions.Delete(CreateContext(), Settings(bankConfigured), _client, _connectionRepository,
-            _accountRepository, _authAdmin, NullLoggerFactory.Instance);
+            _documentStorage, _accountRepository, _authAdmin, NullLoggerFactory.Instance);
 
     private BankConnectionRecord Connection(string? sessionId) =>
         new(Guid.NewGuid(), _userId, "Swedbank", "LT", "web", "active", sessionId, null, null, DateTime.UtcNow);
@@ -53,6 +59,7 @@ public class AccountFunctionsTests
         await _client.Received(1).DeleteSessionAsync("session-1");
         Received.InOrder(() =>
         {
+            _documentStorage.DeleteAllAsync(_userId);
             _accountRepository.DeleteAllDataAsync(_userId);
             _authAdmin.DeleteUserAsync(_userId);
         });
@@ -102,5 +109,21 @@ public class AccountFunctionsTests
         var status = Assert.IsAssignableFrom<IStatusCodeHttpResult>(result);
         Assert.Equal(StatusCodes.Status502BadGateway, status.StatusCode);
         await _accountRepository.Received(1).DeleteAllDataAsync(_userId);
+    }
+
+    [Fact]
+    public async Task Delete_FilesCannotBeDeleted_KeepsAccountAndReturns502()
+    {
+        // Arrange
+        _documentStorage.DeleteAllAsync(_userId).Returns(Result<bool>.Failure("Storage returned 500"));
+
+        // Act
+        var result = await Delete(bankConfigured: false);
+
+        // Assert
+        var status = Assert.IsAssignableFrom<IStatusCodeHttpResult>(result);
+        Assert.Equal(StatusCodes.Status502BadGateway, status.StatusCode);
+        await _accountRepository.DidNotReceive().DeleteAllDataAsync(Arg.Any<Guid>());
+        await _authAdmin.DidNotReceive().DeleteUserAsync(Arg.Any<Guid>());
     }
 }

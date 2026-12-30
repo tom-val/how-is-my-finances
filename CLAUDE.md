@@ -72,6 +72,7 @@ supabase stop                       # Stop local stack
 - **Backend auth (production)**: Node.js Lambda authorizer validates Supabase JWT (ES256 via `jose`). User ID passed to .NET Lambda via API Gateway authorizer context. Read by `AuthorizerContextMiddleware`.
 - **Backend auth (local dev)**: `AuthMiddleware.cs` validates JWT directly via OIDC discovery. Switched by `ASPNETCORE_ENVIRONMENT` (Production vs Development).
 - **Backend DB access**: Npgsql with service role key, always filter by validated `user_id`.
+- **Stored files**: only insurance documents, in the private Supabase Storage bucket `insurance-documents` at `{user_id}/{document_id}`. Clients reach them through signed URLs from the API (`IDocumentStorage`); always delete the file before its row.
 - **Money**: `NUMERIC(12, 2)` in DB, `decimal` in C#, `number` in TypeScript.
 - **Dependencies**: Pin exact versions (no `^` or `~`).
 
@@ -103,16 +104,17 @@ Progress tracker for feature development. Each phase has a detailed plan in `doc
 | 10 | [Bank Integration](docs/phases/phase-9-bank-integration.md) | In Progress | Enable Banking (PSD2) + Android notification source → reviewable suggestions inbox with AI categorisation |
 | 11 | [Family & Insights improvements](docs/phases/phase-11-family.md) | In Progress | Family overview of two linked partners (recurring expenses by priority, savings), all categories and exclude-recurring in Insights |
 | 12 | [Year wrap-up](docs/phases/phase-12-year-review.md) | In Progress | "Wrapped"-style story of the year on Insights: figures from the API, comments and tips by AI |
+| 13 | [Savings groups & Insurance](docs/phases/phase-13-savings-insurance.md) | In Progress | Pension and children's funds apart from other savings, deposits, insurance policies with attached documents |
 
 ### What's Already Done
 - Infrastructure: Terraform (API Gateway, Lambda, S3, CloudFront, Supabase)
 - CI/CD: GitHub Actions pipeline (infra → DB migrations → backend → authorizer → web app + EAS env sync); manual `eas-build.yml` / `eas-update.yml`
 - Auth: Supabase Auth + Lambda authorizer + JWT middleware
 - Database: Full schema with RLS (all tables created, including future ones)
-- Backend: Months CRUD + Expenses CRUD + Categories CRUD + Recurring Expenses CRUD + Profile GET/PUT + Analytics GET + Bank (Enable Banking, notifications, inbox) + Account DELETE + health endpoint
+- Backend: Months CRUD + Expenses CRUD + Categories CRUD + Recurring Expenses CRUD + Profile GET/PUT + Analytics GET + Bank (Enable Banking, notifications, inbox) + Family, savings and insurance (policies and documents) + Account DELETE + health endpoint
 - Frontend: Login/Register, Month list/detail pages, Expenses, Categories, Recurring Expenses, Insights/Analytics, i18n (en/lt), PWA
 - Month Dashboard: Category breakdown, days remaining, spending progress bar with colour coding
-- Legal & account: public /privacy, /terms and /delete-account pages (en + lt); in-app account deletion in Settings → Account (`DELETE /v1/account` deletes all data, then the Supabase auth user via the admin API)
+- Legal & account: public /privacy, /terms and /delete-account pages (en + lt); in-app account deletion in Settings → Account (`DELETE /v1/account` deletes stored files and all data, then the Supabase auth user via the admin API)
 - Settings & Profile: Settings page with theme toggle (light/dark/system), accent colour picker (6 OKLCH presets), language/currency/display name with backend persistence
 - Insights & Analytics: Time period selector (presets + custom range), top spending categories, monthly trend, income vs expenses, top vendors charts (recharts)
 - Shared types: Month, Expense, Category, RecurringExpense, Profile, Analytics TypeScript interfaces

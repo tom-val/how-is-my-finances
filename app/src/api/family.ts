@@ -1,9 +1,15 @@
 import type {
+  CreateInsuranceDocumentRequest,
   FamilyInvite,
   FamilyOverview,
   FamilyRecurringExpense,
+  InsuranceDocument,
+  InsuranceDocumentLink,
+  InsuranceDocumentUpload,
+  InsurancePolicy,
   JoinFamilyRequest,
   SaveFamilyRecurringItemRequest,
+  SaveInsurancePolicyRequest,
   SaveSavingsEntryRequest,
   SavingsEntry,
   UpdatePriorityRequest,
@@ -63,4 +69,41 @@ export function updateSavingsEntry(id: string, request: SaveSavingsEntryRequest)
 
 export function deleteSavingsEntry(id: string): Promise<void> {
   return apiDelete(`/v1/savings/${id}`);
+}
+
+export function createInsurancePolicy(request: SaveInsurancePolicyRequest): Promise<InsurancePolicy> {
+  return apiPost<InsurancePolicy>("/v1/insurance", request);
+}
+
+export function updateInsurancePolicy(
+  id: string,
+  request: SaveInsurancePolicyRequest,
+): Promise<InsurancePolicy> {
+  return apiPut<InsurancePolicy>(`/v1/insurance/${id}`, request);
+}
+
+export function deleteInsurancePolicy(id: string): Promise<void> {
+  return apiDelete(`/v1/insurance/${id}`);
+}
+
+/** Step one of an upload: PUT the file to the returned URL, then complete it. */
+export function createInsuranceDocument(
+  policyId: string,
+  request: CreateInsuranceDocumentRequest,
+): Promise<InsuranceDocumentUpload> {
+  return apiPost<InsuranceDocumentUpload>(`/v1/insurance/${policyId}/documents`, request);
+}
+
+/** Last step of an upload: the document is listed from now on. */
+export function completeInsuranceDocument(id: string): Promise<InsuranceDocument> {
+  return apiPost<InsuranceDocument>(`/v1/insurance/documents/${id}/complete`, {});
+}
+
+/** Works for any family member's document, not just the caller's own. */
+export function getInsuranceDocumentLink(id: string): Promise<InsuranceDocumentLink> {
+  return apiGet<InsuranceDocumentLink>(`/v1/insurance/documents/${id}/url`);
+}
+
+export function deleteInsuranceDocument(id: string): Promise<void> {
+  return apiDelete(`/v1/insurance/documents/${id}`);
 }

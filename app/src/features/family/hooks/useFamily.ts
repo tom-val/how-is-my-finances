@@ -4,21 +4,32 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@/api/client";
 import {
   FAMILY_KEY,
+  completeInsuranceDocument,
   createFamilyInvite,
   createFamilyRecurringItem,
+  createInsuranceDocument,
+  createInsurancePolicy,
   createSavingsEntry,
   deleteFamilyRecurringItem,
+  deleteInsuranceDocument,
+  deleteInsurancePolicy,
   deleteSavingsEntry,
   getFamilyOverview,
   joinFamily,
   leaveFamily,
   updateFamilyExpensePriority,
   updateFamilyRecurringItem,
+  updateInsurancePolicy,
   updateSavingsEntry,
 } from "@/api/family";
 import { updateRecurringExpense } from "@/api/recurringExpenses";
-import type { SaveFamilyRecurringItemRequest, SaveSavingsEntryRequest } from "@shared/types/family";
+import type {
+  SaveFamilyRecurringItemRequest,
+  SaveInsurancePolicyRequest,
+  SaveSavingsEntryRequest,
+} from "@shared/types/family";
 import type { ExpensePriority } from "@shared/types/recurringExpense";
+import { uploadDocument, type PickedDocument } from "../documentFiles";
 
 /**
  * The family overview. Another person changes this data too, so it goes stale quickly and is
@@ -133,6 +144,62 @@ export function useDeleteSavingsEntry() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => deleteSavingsEntry(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+/** Creates a policy, or replaces the one with `id`. */
+export function useSaveInsurancePolicy() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, request }: { id?: string; request: SaveInsurancePolicyRequest }) =>
+      id ? updateInsurancePolicy(id, request) : createInsurancePolicy(request),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+/** Its documents go with it. */
+export function useDeleteInsurancePolicy() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deleteInsurancePolicy(id),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
+    },
+  });
+}
+
+/** Uploads a picked file to a policy. Pending until the overview lists it. */
+export function useAttachInsuranceDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ policyId, file }: { policyId: string; file: PickedDocument }) => {
+      const { id, uploadUrl } = await createInsuranceDocument(policyId, {
+        fileName: file.name,
+        contentType: file.contentType,
+        sizeBytes: file.sizeBytes,
+      });
+      try {
+        await uploadDocument(uploadUrl, file);
+        await completeInsuranceDocument(id);
+      } catch (err) {
+        // Otherwise the failed attempt counts towards the policy's limit until the API clears it.
+        await deleteInsuranceDocument(id).catch(() => undefined);
+        throw err;
+      }
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: FAMILY_KEY }),
+  });
+}
+
+export function useDeleteInsuranceDocument() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deleteInsuranceDocument(id),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: FAMILY_KEY });
     },

@@ -11,15 +11,9 @@ import { MoneyInput } from "@/components/shared/MoneyInput";
 import { parseDecimalInput } from "@/lib/format";
 import type { SavingsEntry, SavingsKind } from "@shared/types/family";
 import { useSaveSavingsEntry } from "../hooks/useFamily";
+import { SAVINGS_GROUPS } from "../lib";
 
-const KINDS: SavingsKind[] = [
-  "bank_account",
-  "pension_second_pillar",
-  "pension_third_pillar",
-  "investment",
-  "cash",
-  "other",
-];
+const KINDS = SAVINGS_GROUPS.flatMap((group) => group.kinds);
 
 // The API's limits.
 const MAX_INSTITUTION_LENGTH = 100;

@@ -89,8 +89,28 @@ public sealed class FamilyRepository : IFamilyRepository
             """,
             SavingsRepository.ReadSavingsEntry);
 
+        var documents = await ReadAllAsync(connection, transaction, userId,
+            $"""
+            SELECT {InsuranceRepository.DocumentColumns}
+            FROM public.insurance_documents d
+            WHERE d.uploaded_at IS NOT NULL AND d.user_id IN ({VisibleUserIds})
+            ORDER BY d.created_at, d.id
+            """,
+            InsuranceRepository.ReadDocument);
+        var documentsByPolicy = documents.ToLookup(d => d.PolicyId, d => d.Document);
+
+        // The next one to run out first; those without a date last.
+        var insurance = await ReadAllAsync(connection, transaction, userId,
+            $"""
+            SELECT {InsuranceRepository.PolicyColumns}
+            FROM public.insurance_policies p
+            WHERE p.user_id IN ({VisibleUserIds})
+            ORDER BY p.valid_until NULLS LAST, p.name, p.id
+            """,
+            reader => InsuranceRepository.ReadPolicy(reader, documentsByPolicy));
+
         await transaction.CommitAsync();
-        return new FamilyOverview(members, recurringExpenses, hiddenRecurringExpenses, savings);
+        return new FamilyOverview(members, recurringExpenses, hiddenRecurringExpenses, savings, insurance);
     }
 
     public async Task<FamilyInvite?> CreateInviteAsync(Guid userId, string code)
@@ -216,6 +236,27 @@ public sealed class FamilyRepository : IFamilyRepository
         command.Parameters.AddWithValue("priority", priority);
 
         return (bool)(await command.ExecuteScalarAsync())!;
+    }
+
+    public async Task<StoredDocument?> GetInsuranceDocumentAsync(Guid userId, Guid documentId)
+    {
+        await using var connection = new NpgsqlConnection(_connectionString);
+        await connection.OpenAsync();
+
+        await using var command = new NpgsqlCommand(
+            $"""
+            SELECT d.user_id, d.id, d.file_name
+            FROM public.insurance_documents d
+            WHERE d.id = @id AND d.uploaded_at IS NOT NULL AND d.user_id IN ({VisibleUserIds})
+            """,
+            connection);
+        command.Parameters.AddWithValue("id", documentId);
+        command.Parameters.AddWithValue("userId", userId);
+
+        await using var reader = await command.ExecuteReaderAsync();
+        return await reader.ReadAsync()
+            ? new StoredDocument(reader.GetGuid(0), reader.GetGuid(1), reader.GetString(2))
+            : null;
     }
 
     /// <summary>

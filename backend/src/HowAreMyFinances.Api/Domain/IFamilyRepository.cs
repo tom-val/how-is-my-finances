@@ -32,4 +32,9 @@ public interface IFamilyRepository
     /// of the caller's family who has not hidden it.
     /// </summary>
     Task<bool> UpdatePriorityAsync(Guid userId, Guid itemId, string priority);
+
+    /// <summary>
+    /// A document of the caller's or of a member of the caller's family, once its file has arrived. Null otherwise.
+    /// </summary>
+    Task<StoredDocument?> GetInsuranceDocumentAsync(Guid userId, Guid documentId);
 }

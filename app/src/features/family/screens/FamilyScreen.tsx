@@ -6,12 +6,13 @@ import { LoadingScreen } from "@/components/ui/spinner";
 import { useProfile } from "@/features/settings/hooks/useProfile";
 import { FamilyLinkCard } from "../components/FamilyLinkCard";
 import { FamilyRecurringCard } from "../components/FamilyRecurringCard";
+import { InsuranceCard } from "../components/InsuranceCard";
 import { MonthlyTotalCard } from "../components/MonthlyTotalCard";
 import { PriorityBreakdownCard } from "../components/PriorityBreakdownCard";
 import { SavingsCard } from "../components/SavingsCard";
 import { useFamilyOverview } from "../hooks/useFamily";
 
-/** Overview of both partners' recurring expenses and savings. Affects no month and no insight. */
+/** Overview of both partners' recurring expenses, savings and insurance. Affects no month and no insight. */
 export function FamilyScreen() {
   const { t } = useTranslation();
   const { data: overview, isLoading, refetch } = useFamilyOverview();
@@ -44,6 +45,7 @@ export function FamilyScreen() {
       )}
       <FamilyRecurringCard overview={overview} currency={currency} />
       <SavingsCard overview={overview} currency={currency} />
+      <InsuranceCard overview={overview} currency={currency} />
       <FamilyLinkCard members={overview.members} />
     </Screen>
   );
