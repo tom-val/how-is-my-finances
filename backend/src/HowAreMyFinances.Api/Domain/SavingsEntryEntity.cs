@@ -9,11 +9,13 @@ public sealed class SavingsEntryEntity
     private static readonly HashSet<string> Kinds =
     [
         "bank_account",
-        "pension_second_pillar",
-        "pension_third_pillar",
+        "deposit",
         "investment",
         "cash",
         "other",
+        "pension_second_pillar",
+        "pension_third_pillar",
+        "child_fund",
     ];
 
     public string Kind { get; }

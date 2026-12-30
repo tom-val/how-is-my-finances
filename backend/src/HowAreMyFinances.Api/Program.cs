@@ -50,6 +50,7 @@ builder.Services.AddScoped<IRecurringExpenseRepository, RecurringExpenseReposito
 builder.Services.AddScoped<IFamilyRepository, FamilyRepository>();
 builder.Services.AddScoped<IFamilyRecurringItemRepository, FamilyRecurringItemRepository>();
 builder.Services.AddScoped<ISavingsRepository, SavingsRepository>();
+builder.Services.AddScoped<IInsuranceRepository, InsuranceRepository>();
 builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
 builder.Services.AddScoped<IYearReviewRepository, YearReviewRepository>();
 builder.Services.AddScoped<IVendorRepository, VendorRepository>();
@@ -58,6 +59,12 @@ builder.Services.AddHttpClient<IAuthAdminClient, SupabaseAuthAdminClient>((servi
 {
     var supabase = services.GetRequiredService<IOptions<SupabaseSettings>>().Value;
     client.BaseAddress = new Uri(supabase.Url.TrimEnd('/') + "/");
+    client.Timeout = TimeSpan.FromSeconds(15);
+});
+builder.Services.AddHttpClient<IDocumentStorage, SupabaseDocumentStorage>((services, client) =>
+{
+    var supabase = services.GetRequiredService<IOptions<SupabaseSettings>>().Value;
+    client.BaseAddress = new Uri(supabase.Url.TrimEnd('/') + "/storage/v1/");
     client.Timeout = TimeSpan.FromSeconds(15);
 });
 builder.Services.AddScoped<IBankConnectionRepository, BankConnectionRepository>();
@@ -155,6 +162,15 @@ app.MapDelete("/v1/family/recurring-items/{id:guid}", FamilyRecurringItemFunctio
 app.MapPost("/v1/savings", SavingsFunctions.Create);
 app.MapPut("/v1/savings/{id:guid}", SavingsFunctions.Update);
 app.MapDelete("/v1/savings/{id:guid}", SavingsFunctions.Delete);
+
+// Insurance endpoints (read through the family overview). Files go straight to storage: Lambda limits a request to 6 MB.
+app.MapPost("/v1/insurance", InsuranceFunctions.Create);
+app.MapPut("/v1/insurance/{id:guid}", InsuranceFunctions.Update);
+app.MapDelete("/v1/insurance/{id:guid}", InsuranceFunctions.Delete);
+app.MapPost("/v1/insurance/{id:guid}/documents", InsuranceDocumentFunctions.Create);
+app.MapPost("/v1/insurance/documents/{id:guid}/complete", InsuranceDocumentFunctions.Complete);
+app.MapGet("/v1/insurance/documents/{id:guid}/url", InsuranceDocumentFunctions.GetLink);
+app.MapDelete("/v1/insurance/documents/{id:guid}", InsuranceDocumentFunctions.Delete);
 
 // Profile endpoints
 app.MapGet("/v1/profile", ProfileFunctions.Get);

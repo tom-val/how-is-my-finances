@@ -7,6 +7,8 @@ public class SavingsEntryEntityTests
 {
     [Theory]
     [InlineData("bank_account")]
+    [InlineData("deposit")]
+    [InlineData("child_fund")]
     [InlineData("pension_second_pillar")]
     [InlineData("pension_third_pillar")]
     [InlineData("investment")]

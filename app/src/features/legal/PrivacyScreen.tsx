@@ -11,7 +11,7 @@ import { LegalLayout, usePickLanguage, type LegalDoc } from "./LegalLayout";
 const EN: LegalDoc = {
   title: "Privacy policy",
   intro:
-    "Finansai is a personal budgeting app: you record your monthly salary, expenses and incomes, and you can optionally let it suggest expenses from your bank transactions or link with your partner to see your recurring costs and savings together. This policy explains what personal data Finansai handles, why, who helps us process it and the rights you have. There is no advertising, no tracking and no analytics.",
+    "Finansai is a personal budgeting app: you record your monthly salary, expenses and incomes, and you can optionally let it suggest expenses from your bank transactions or link with your partner to see your recurring costs, savings and insurance together. This policy explains what personal data Finansai handles, why, who helps us process it and the rights you have. There is no advertising, no tracking and no analytics.",
   sections: [
     {
       heading: "1. Who is responsible",
@@ -31,6 +31,8 @@ const EN: LegalDoc = {
             "Your budget: the months you create with their salary and notes, expenses (item, amount, category, vendor, date, comment, paid or not), incomes, categories, vendors and recurring expense templates, with their priority (essential, nice to have or savings) if you set one and whether they are shown in Family.",
             "Family items (optional): monthly costs you add only to the Family section, with their name, amount and priority.",
             "Savings entries (optional): what kind of savings they are, where they are kept (for example a bank or pension fund), and the amount and note if you add them. Please don't put account numbers there.",
+            "Insurance policies (optional): the type, what is insured, the insurer, and the policy number, expiry date, yearly cost and note if you add them.",
+            "Insurance documents (optional): the PDF or image files you attach to a policy, with their name, type and size. Policies often contain personal details, such as an address, a personal code or health information; attach only what you want stored here. We don't read the files' contents and never send them to AI.",
             "Family link (optional): which accounts are linked as a family and since when, and the invite code you create, with its expiry date.",
             "Bank connection (optional, only if you connect a bank): which bank you connected, the consent's validity date, your account names, the account currency, a masked account number (only the last four digits are kept) and a one-way hash of the full account number, used only to recognise transfers between your own accounts.",
             "Bank transactions (only with a bank connection): for each imported transaction its amount, currency, direction (in or out), booking date and status, the counterparty name, the payment description, the merchant category code and the full transaction record as the bank sent it.",
@@ -39,7 +41,7 @@ const EN: LegalDoc = {
           ],
         },
         {
-          p: "We do not collect your location, contacts, photos, device identifiers for advertising, or your bank password: you always sign in to your bank on the bank's own page, and Finansai never sees those credentials.",
+          p: "Apart from the files you choose to attach, we do not access your photos or files. We do not collect your location, contacts, device identifiers for advertising, or your bank password: you always sign in to your bank on the bank's own page, and Finansai never sees those credentials.",
         },
       ],
     },
@@ -74,7 +76,7 @@ const EN: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "Supabase: database and sign-in, hosted in the EU (Frankfurt, Germany).",
+            "Supabase: database, sign-in and storage of attached documents, hosted in the EU (Frankfurt, Germany).",
             "Amazon Web Services: the app's servers, the website and the queue for AI jobs, in the EU (Frankfurt, Germany).",
             "Enable Banking Oy (Finland): a licensed account information service provider that connects to your bank with your consent and passes your accounts and transactions to Finansai. Its own terms and privacy notice apply to the bank sign-in step.",
             "OpenAI (United States): AI suggestions as described above. Transfers to the US rely on the European Commission's Standard Contractual Clauses.",
@@ -94,10 +96,10 @@ const EN: LegalDoc = {
         },
         {
           bullets: [
-            "The people you link with see your display name, your active recurring expenses (name, amount, day of the month, category and priority) except those you hide from Family, the items you add only to Family, and all your savings entries (kind, place, amount and note), including those you add later. You see the same of theirs.",
+            "The people you link with see your display name, your active recurring expenses (name, amount, day of the month, category and priority) except those you hide from Family, the items you add only to Family, all your savings entries (kind, place, amount and note) and all your insurance policies with their attached documents, which they can open and download, including those you add later. You see the same of theirs.",
             "They can set the priority of the recurring expenses and Family items they see, but cannot change anything else of yours. They are not told that you have hidden something.",
             "They do not see your email address, months, salary, incomes, other expenses or bank data.",
-            "You can leave the family at any time in the Family section. Sharing then stops straight away in both directions, and your data stays in your account. We cannot take back what the other person has already seen or noted down.",
+            "You can leave the family at any time in the Family section. Sharing then stops straight away in both directions, and your data stays in your account. We cannot take back what the other person has already seen, noted down or downloaded.",
           ],
         },
       ],
@@ -107,7 +109,8 @@ const EN: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "Your budget, savings entries, bank transactions, suggestions and rules: for as long as you have an account.",
+            "Your budget, savings entries, insurance policies, bank transactions, suggestions and rules: for as long as you have an account.",
+            "Attached documents: until you delete the document, its policy or your account. The file is then deleted straight away.",
             "A bank connection stops working when its consent expires (at most 180 days, depending on the bank) or when you disconnect it; the transactions already imported stay in your account until you delete them or the account.",
             "Notifications waiting on your phone are deleted from it as soon as they are uploaded.",
             "When you delete your account, its data is erased; copies in our database provider's backups expire within their retention period.",
@@ -149,7 +152,7 @@ const EN: LegalDoc = {
 const LT: LegalDoc = {
   title: "Privatumo politika",
   intro:
-    "Finansai – asmeninio biudžeto programėlė: joje fiksuojate mėnesio atlyginimą, išlaidas ir pajamas, o jei norite – leidžiate jai siūlyti išlaidas pagal jūsų banko operacijas arba susiejate paskyrą su partneriu, kad kartu matytumėte pasikartojančias išlaidas ir santaupas. Ši politika paaiškina, kokius asmens duomenis Finansai tvarko, kodėl, kas padeda juos tvarkyti ir kokias teises turite. Jokios reklamos, sekimo ar analitikos.",
+    "Finansai – asmeninio biudžeto programėlė: joje fiksuojate mėnesio atlyginimą, išlaidas ir pajamas, o jei norite – leidžiate jai siūlyti išlaidas pagal jūsų banko operacijas arba susiejate paskyrą su partneriu, kad kartu matytumėte pasikartojančias išlaidas, santaupas ir draudimus. Ši politika paaiškina, kokius asmens duomenis Finansai tvarko, kodėl, kas padeda juos tvarkyti ir kokias teises turite. Jokios reklamos, sekimo ar analitikos.",
   sections: [
     {
       heading: "1. Kas atsakingas",
@@ -169,6 +172,8 @@ const LT: LegalDoc = {
             "Jūsų biudžetas: sukurti mėnesiai su atlyginimu ir pastabomis, išlaidos (pavadinimas, suma, kategorija, vieta, data, komentaras, apmokėta ar ne), pajamos, kategorijos, pardavėjai ir pasikartojančių išlaidų šablonai su jų prioritetu (privaloma, „nice to have“ ar taupymas), jei jį nustatote, ir tuo, ar jie rodomi šeimos skiltyje.",
             "Šeimos įrašai (neprivaloma): mėnesio išlaidos, kurias pridedate tik skiltyje „Šeima“, su pavadinimu, suma ir prioritetu.",
             "Santaupų įrašai (neprivaloma): santaupų rūšis, kur jos laikomos (pvz., bankas ar pensijų fondas), taip pat suma ir pastaba, jei jas nurodote. Sąskaitų numerių ten nerašykite.",
+            "Draudimai (neprivaloma): rūšis, kas apdrausta, draudikas, taip pat poliso numeris, galiojimo data, metinė kaina ir pastaba, jei juos nurodote.",
+            "Draudimo dokumentai (neprivaloma): PDF ar vaizdo failai, kuriuos prisegate prie draudimo, su jų pavadinimu, tipu ir dydžiu. Polisuose dažnai būna asmeninės informacijos, pvz., adresas, asmens kodas ar sveikatos duomenys, todėl prisekite tik tai, ką norite čia saugoti. Failų turinio neskaitome ir DI niekada jo nesiunčiame.",
             "Šeimos ryšys (neprivaloma): kurios paskyros susietos kaip šeima ir nuo kada, taip pat jūsų sukurtas pakvietimo kodas ir jo galiojimo data.",
             "Banko ryšys (neprivaloma, tik prijungus banką): kurį banką prijungėte, sutikimo galiojimo data, sąskaitų pavadinimai, sąskaitos valiuta, užmaskuotas sąskaitos numeris (saugomi tik paskutiniai keturi skaitmenys) ir negrįžtama viso numerio maiša, naudojama tik pervedimams tarp jūsų pačių sąskaitų atpažinti.",
             "Banko operacijos (tik prijungus banką): kiekvienos importuotos operacijos suma, valiuta, kryptis (pajamos ar išlaidos), įskaitymo data ir būsena, kitos šalies pavadinimas, mokėjimo paskirtis, prekybininko kategorijos kodas ir visas operacijos įrašas, kokį atsiuntė bankas.",
@@ -177,7 +182,7 @@ const LT: LegalDoc = {
           ],
         },
         {
-          p: "Nerenkame jūsų buvimo vietos, kontaktų, nuotraukų, reklaminių įrenginio identifikatorių ar banko slaptažodžio: į banką visada jungiatės paties banko puslapyje, o Finansai tų prisijungimo duomenų nemato.",
+          p: "Prie jūsų nuotraukų ar failų nesijungiame, išskyrus tuos, kuriuos patys prisegate. Nerenkame jūsų buvimo vietos, kontaktų, reklaminių įrenginio identifikatorių ar banko slaptažodžio: į banką visada jungiatės paties banko puslapyje, o Finansai tų prisijungimo duomenų nemato.",
         },
       ],
     },
@@ -212,7 +217,7 @@ const LT: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "Supabase: duomenų bazė ir prisijungimas, ES (Frankfurtas, Vokietija).",
+            "Supabase: duomenų bazė, prisijungimas ir prisegtų dokumentų saugykla, ES (Frankfurtas, Vokietija).",
             "Amazon Web Services: programėlės serveriai, svetainė ir DI užduočių eilė, ES (Frankfurtas, Vokietija).",
             "Enable Banking Oy (Suomija): licencijuotas sąskaitos informacijos paslaugų teikėjas, kuris su jūsų sutikimu jungiasi prie jūsų banko ir perduoda sąskaitas bei operacijas Finansai. Prisijungimo prie banko žingsniui taikomos jo sąlygos ir privatumo pranešimas.",
             "OpenAI (JAV): DI pasiūlymai, kaip aprašyta aukščiau. Duomenų perdavimas į JAV grindžiamas Europos Komisijos standartinėmis sutarčių sąlygomis.",
@@ -232,10 +237,10 @@ const LT: LegalDoc = {
         },
         {
           bullets: [
-            "Žmonės, su kuriais susiejate paskyrą, mato jūsų rodomą vardą, aktyvias pasikartojančias išlaidas (pavadinimą, sumą, mėnesio dieną, kategoriją ir prioritetą), išskyrus tas, kurias paslepiate, tik šeimos skiltyje pridėtus įrašus ir visus santaupų įrašus (rūšį, vietą, sumą ir pastabą), įskaitant pridėtus vėliau. Jūs matote tuos pačius jų duomenis.",
+            "Žmonės, su kuriais susiejate paskyrą, mato jūsų rodomą vardą, aktyvias pasikartojančias išlaidas (pavadinimą, sumą, mėnesio dieną, kategoriją ir prioritetą), išskyrus tas, kurias paslepiate, tik šeimos skiltyje pridėtus įrašus, visus santaupų įrašus (rūšį, vietą, sumą ir pastabą) ir visus draudimus su prisegtais dokumentais, kuriuos gali atidaryti ir atsisiųsti, įskaitant pridėtus vėliau. Jūs matote tuos pačius jų duomenis.",
             "Jie gali nustatyti matomų pasikartojančių išlaidų ir šeimos įrašų prioritetą, bet nieko kito jūsų duomenyse pakeisti negali. Apie tai, kad ką nors paslėpėte, jiems nepranešame.",
             "Jie nemato jūsų el. pašto adreso, mėnesių, atlyginimo, pajamų, kitų išlaidų ir banko duomenų.",
-            "Atsieti paskyrą galite bet kada skiltyje „Šeima“. Tada abipusis dalijimasis iškart nutrūksta, o jūsų duomenys lieka jūsų paskyroje. To, ką kitas žmogus jau pamatė ar užsirašė, atšaukti negalime.",
+            "Atsieti paskyrą galite bet kada skiltyje „Šeima“. Tada abipusis dalijimasis iškart nutrūksta, o jūsų duomenys lieka jūsų paskyroje. To, ką kitas žmogus jau pamatė, užsirašė ar atsisiuntė, atšaukti negalime.",
           ],
         },
       ],
@@ -245,7 +250,8 @@ const LT: LegalDoc = {
       blocks: [
         {
           bullets: [
-            "Biudžetą, santaupų įrašus, banko operacijas, pasiūlymus ir taisykles – tol, kol turite paskyrą.",
+            "Biudžetą, santaupų įrašus, draudimus, banko operacijas, pasiūlymus ir taisykles – tol, kol turite paskyrą.",
+            "Prisegtus dokumentus – kol ištrinate dokumentą, draudimą ar paskyrą. Tada failas iškart ištrinamas.",
             "Banko ryšys nustoja veikti pasibaigus sutikimui (daugiausia 180 dienų, priklauso nuo banko) arba jį atjungus; jau importuotos operacijos lieka jūsų paskyroje, kol jų ar paskyros neištrinate.",
             "Telefone laukiantys pranešimai iš jo ištrinami iškart juos įkėlus.",
             "Ištrynus paskyrą, jos duomenys ištrinami; kopijos duomenų bazės teikėjo atsarginėse kopijose pasibaigia per jų saugojimo laikotarpį.",

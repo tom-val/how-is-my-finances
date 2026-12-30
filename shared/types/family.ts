@@ -25,11 +25,13 @@ export interface FamilyRecurringExpense {
 
 export type SavingsKind =
   | "bank_account"
-  | "pension_second_pillar"
-  | "pension_third_pillar"
+  | "deposit"
   | "investment"
   | "cash"
-  | "other";
+  | "other"
+  | "pension_second_pillar"
+  | "pension_third_pillar"
+  | "child_fund";
 
 /** Where money is kept. Informational only: never counted in months or insights. */
 export interface SavingsEntry {
@@ -45,6 +47,34 @@ export interface SavingsEntry {
   updatedAt: string;
 }
 
+export type InsuranceKind = "car" | "home" | "travel" | "health" | "life" | "other";
+
+/** A file attached to a policy: PDF, JPEG or PNG. */
+export interface InsuranceDocument {
+  id: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+}
+
+/** Informational only: the cost is never counted in months or in the family's monthly total. */
+export interface InsurancePolicy {
+  id: string;
+  /** The member who added it; only they can edit or delete it and its documents. */
+  userId: string;
+  kind: InsuranceKind;
+  /** What is insured, e.g. "Golf, comprehensive". */
+  name: string;
+  insurer: string;
+  policyNumber: string | null;
+  /** Last day of cover, `YYYY-MM-DD`. */
+  validUntil: string | null;
+  yearlyCost: number | null;
+  note: string | null;
+  documents: InsuranceDocument[];
+  updatedAt: string;
+}
+
 export interface FamilyOverview {
   /** Always contains the caller, first. Just the caller when they have not linked with anyone. */
   members: FamilyMember[];
@@ -52,6 +82,8 @@ export interface FamilyOverview {
   /** The caller's own recurring expenses they keep out of the family overview. Nobody else gets these. */
   hiddenRecurringExpenses: FamilyRecurringExpense[];
   savings: SavingsEntry[];
+  /** The next one to run out first; those without a date last. */
+  insurance: InsurancePolicy[];
 }
 
 export interface FamilyInvite {
@@ -80,4 +112,34 @@ export interface SaveSavingsEntryRequest {
   institution: string;
   amount: number | null;
   note: string | null;
+}
+
+/** Used for both create and update (full replacement). */
+export interface SaveInsurancePolicyRequest {
+  kind: InsuranceKind;
+  name: string;
+  insurer: string;
+  policyNumber: string | null;
+  validUntil: string | null;
+  yearlyCost: number | null;
+  note: string | null;
+}
+
+export interface CreateInsuranceDocumentRequest {
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+}
+
+export interface InsuranceDocumentUpload {
+  id: string;
+  /** Accepts one PUT of the file, without the API's authorisation header. */
+  uploadUrl: string;
+}
+
+/** Both work without signing in and expire after a few minutes. */
+export interface InsuranceDocumentLink {
+  url: string;
+  /** Serves the file as a download under its original name. */
+  downloadUrl: string;
 }

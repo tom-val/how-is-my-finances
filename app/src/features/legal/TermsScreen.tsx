@@ -11,7 +11,7 @@ const EN: LegalDoc = {
       heading: "1. The service",
       blocks: [
         {
-          p: "Finansai is a personal budgeting tool provided by Tomas Valiūnas, an individual developer based in Lithuania. It helps you record and review your own salary, expenses and incomes, and, if you link your account with your partner's, to see your recurring expenses and savings together. It is free and offered as is; features may change or be withdrawn.",
+          p: "Finansai is a personal budgeting tool provided by Tomas Valiūnas, an individual developer based in Lithuania. It helps you record and review your own salary, expenses and incomes, and, if you link your account with your partner's, to see your recurring expenses, savings and insurance together. It is free and offered as is; features may change or be withdrawn.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const LT: LegalDoc = {
       heading: "1. Paslauga",
       blocks: [
         {
-          p: "Finansai – asmeninio biudžeto įrankis, kurį teikia Tomas Valiūnas, Lietuvoje veikiantis individualus kūrėjas. Jis padeda fiksuoti ir peržiūrėti jūsų pačių atlyginimą, išlaidas ir pajamas, o susiejus paskyrą su partnerio paskyra – kartu matyti pasikartojančias išlaidas ir santaupas. Paslauga nemokama ir teikiama tokia, kokia yra; funkcijos gali keistis ar būti panaikintos.",
+          p: "Finansai – asmeninio biudžeto įrankis, kurį teikia Tomas Valiūnas, Lietuvoje veikiantis individualus kūrėjas. Jis padeda fiksuoti ir peržiūrėti jūsų pačių atlyginimą, išlaidas ir pajamas, o susiejus paskyrą su partnerio paskyra – kartu matyti pasikartojančias išlaidas, santaupas ir draudimus. Paslauga nemokama ir teikiama tokia, kokia yra; funkcijos gali keistis ar būti panaikintos.",
         },
       ],
     },

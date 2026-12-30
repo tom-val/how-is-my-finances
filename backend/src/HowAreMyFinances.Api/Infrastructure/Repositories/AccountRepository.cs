@@ -8,7 +8,7 @@ namespace HowAreMyFinances.Api.Infrastructure.Repositories;
 public sealed class AccountRepository : IAccountRepository
 {
     // Children before parents. Every table is filtered by user_id; the auth user itself is removed
-    // afterwards through the Supabase admin API (see AccountFunctions.Delete).
+    // afterwards through the Supabase admin API, and stored files before (see AccountFunctions.Delete).
     private static readonly string[] TablesInDeleteOrder =
     [
         "bank_transactions",
@@ -23,6 +23,8 @@ public sealed class AccountRepository : IAccountRepository
         "recurring_expenses",
         "family_recurring_items",
         "savings_entries",
+        "insurance_documents",
+        "insurance_policies",
         "months",
         "user_vendors",
         "categories",
